@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#050507"/>
+  <rect x="18" y="18" width="476" height="476" rx="84" fill="#0B0C10" stroke="#D4AF37" stroke-width="4" stroke-opacity="0.7"/>
+  <g fill="#D4AF37">
+    <rect x="105" y="222" width="14" height="86" rx="7"/>
+    <rect x="131" y="201" width="14" height="128" rx="7"/>
+    <rect x="367" y="201" width="14" height="128" rx="7"/>
+    <rect x="393" y="222" width="14" height="86" rx="7"/>
+    <polygon points="176,185 196,112 232,152 256,92 280,152 316,112 336,185"/>
+    <polygon points="192,330 192,224 256,286 320,224 320,330 298,330 298,264 256,308 214,264 214,330"/>
+  </g>
+  <g fill="#E2E8F0">
+    <rect x="79" y="243" width="14" height="44" rx="7"/>
+    <rect x="157" y="229" width="14" height="72" rx="7"/>
+    <rect x="341" y="229" width="14" height="72" rx="7"/>
+    <rect x="419" y="243" width="14" height="44" rx="7"/>
+    <rect x="176" y="192" width="160" height="14" rx="6"/>
+  </g>
+  <text x="256" y="425" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="10">RMMS</text>
+</svg>

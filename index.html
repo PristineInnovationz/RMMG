@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REAL MINDS MUZIK SYNDICATE — Unified OS</title>
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root { --bg:#050507; --panel:#0B0C10; --border:#1E2028; --gold:#D4AF37; --plat:#E2E8F0; }
+    body { background:var(--bg); color:var(--plat); font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:92px; }
+    .gold { color:var(--gold); }
+    .bg-gold { background:var(--gold); color:#050507; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; }
+    .nav-btn.active { background:rgba(212,175,55,0.14); color:#D4AF37; border-left:3px solid #D4AF37; }
+    .eq-bar { width:3px; background:#D4AF37; border-radius:2px; transition:height .15s ease; }
+    @keyframes eqPulse { 0%,100%{height:6px} 50%{height:22px} }
+    .playing .eq-bar { animation:eqPulse .7s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2){ animation-delay:.15s }
+    .playing .eq-bar:nth-child(3){ animation-delay:.3s }
+    .playing .eq-bar:nth-child(4){ animation-delay:.45s }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-[#050507]/95 backdrop-blur border-b border-[#1E2028] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img src="icon-192.png" alt="RMMS" class="w-9 h-9 rounded-lg border border-[#D4AF37]/50" />
+      <div>
+        <div class="text-sm font-black tracking-widest text-[#E2E8F0]">REAL MINDS MUZIK <span class="gold">SYNDICATE</span></div>
+        <div class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Unified OS • Multi-Tenant Label &amp; Artist HQ</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="workspaceSelect" onchange="switchWorkspace(this.value)" class="bg-[#0B0C10] border border-[#D4AF37]/50 text-xs font-semibold rounded-lg px-3 py-2 text-[#E2E8F0]"></select>
+      <select id="roleSelect" onchange="state.role=this.value;saveState();logAudit('Role switched to '+this.value)" class="bg-[#0B0C10] border border-[#1E2028] text-xs rounded-lg px-2.5 py-2 text-slate-300">
+        <option>Label Executive</option>
+        <option>Artist</option>
+        <option>Manager</option>
+      </select>
+      <button onclick="toggleViewMode()" id="epkToggleBtn" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg hover:opacity-90 transition">Live Fan EPK View</button>
+    </div>
+  </header>
+
+  <!-- BACK OFFICE SHELL -->
+  <div id="backOfficeShell" class="flex-1 flex flex-col md:flex-row">
+    <aside class="w-full md:w-60 bg-[#08090D] border-b md:border-b-0 md:border-r border-[#1E2028] p-3 flex md:flex-col gap-1 overflow-x-auto">
+      <button class="nav-btn active text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('godmode',this)">⚡ GOD MODE HQ</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('even',this)">💎 EVEN Direct-to-Fan</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('epk',this)">🌐 Public Fan Bio &amp; EPK</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('release',this)">🚀 Music Release Engine</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('social',this)">📱 Social Command</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('ads',this)">🎯 Paid Ads &amp; Gate</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('crm',this)">🤝 CRM &amp; Invoices</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('analytics',this)">📊 Analytics &amp; Reports</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('autopilot',this)">🛡️ Autopilot &amp; Security</button>
+    </aside>
+
+    <main id="mainContent" class="flex-1 p-4 md:p-6 max-w-6xl w-full mx-auto space-y-6"></main>
+  </div>
+
+  <!-- PUBLIC LIVE FAN EPK VIEW -->
+  <div id="publicEpkShell" class="hidden flex-1 max-w-4xl mx-auto w-full p-5 space-y-6"></div>
+
+  <!-- EVEN CHECKOUT MODAL -->
+  <div id="evenModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card max-w-md w-full p-6 space-y-4 border-[#D4AF37]/60">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-bold gold">EVEN Early Access Checkout</h3>
+        <button onclick="document.getElementById('evenModal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Direct-to-Fan purchase logs directly into the active workspace's owned Superfan Vault.</p>
+      <input id="efName" placeholder="Your Name" class="w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs" />
+      <input id="efEmail" placeholder="Email Address" class="w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs" />
+      <input id="efCity" placeholder="City, State" class="w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs" />
+      <select id="efTier" class="w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs">
+        <option value="15|Deluxe Early Access ($15)">Deluxe Early Access — $15.00</option>
+        <option value="9.99|Digital Album ($9.99)">Digital Album — $9.99 (Luminate Eligible)</option>
+        <option value="35|VIP Bundle ($35)">VIP Bundle + Signed Merch — $35.00</option>
+      </select>
+      <button onclick="completeEvenCheckout()" class="w-full bg-gold font-bold text-xs py-2.5 rounded-lg">Complete Direct-to-Fan Purchase</button>
+    </div>
+  </div>
+
+  <!-- PERSISTENT UNIVERSAL STREAMING PLAYER -->
+  <footer id="playerBar" class="fixed bottom-0 inset-x-0 z-40 bg-[#08090D]/95 backdrop-blur border-t border-[#D4AF37]/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-[180px]">
+      <div id="eqWrap" class="flex items-end gap-0.5 h-6">
+        <div class="eq-bar h-2"></div><div class="eq-bar h-3"></div><div class="eq-bar h-2"></div><div class="eq-bar h-4"></div>
+      </div>
+      <div>
+        <div id="nowTitle" class="text-xs font-bold text-white">Midnight Velvet (Master)</div>
+        <div id="nowArtist" class="text-[10px] text-slate-400">Jay Paramour • Web Audio Synth</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="prevTrack()" class="px-2.5 py-1.5 rounded bg-[#14161F] text-xs">⏮</button>
+      <button onclick="togglePlay()" id="playBtn" class="px-4 py-1.5 rounded bg-gold font-bold text-xs">▶ Play</button>
+      <button onclick="nextTrack()" class="px-2.5 py-1.5 rounded bg-[#14161F] text-xs">⏭</button>
+      <label class="px-2.5 py-1.5 rounded bg-[#14161F] border border-[#1E2028] text-[11px] cursor-pointer hover:border-[#D4AF37]">
+        + Upload MP3/WAV
+        <input type="file" accept="audio/*" class="hidden" onchange="uploadLocalTrack(event)" />
+      </label>
+    </div>
+  </footer>
+
+<script>
+const MODES = [
+  "GOD MODE","LABEL EXECUTIVE","A&R GENIUS","ARTIST DEVELOPMENT","MUSIC MARKETING",
+  "STREAMING DOMINATION","MUSIC PR","SOCIAL MEDIA COMMANDER","VIRAL CONTENT",
+  "CREATIVE DIRECTOR","ADVERTISING INTELLIGENCE","COMMUNITY BUILDER","ALGORITHM INTELLIGENCE",
+  "TREND PREDICTOR","COMPETITOR INTELLIGENCE","PSYCHOLOGY","CONVERSION MASTER",
+  "INFLUENCER CONNECT","GROWTH HACKER","COPYWRITER ELITE","SEO DOMINATION",
+  "REPUTATION MANAGEMENT","AUTOPILOT"
+];
+
+const DEFAULT_DATA = {
+  activeWorkspace: "jay_paramour",
+  role: "Label Executive",
+  autopilotKillSwitch: false,
+  audit: ["System initialized — Isolated multi-tenant workspaces ready."],
+  workspaces: {
+    jay_paramour: {
+      name: "Jay Paramour",
+      tagline: "R&B / Falsetto Flagship • Real Minds Muzik Group",
+      bio: "Houston-based R&B vocalist and songwriter blending 90s/2000s vocal precision with modern luxury production. Flagship artist of Real Minds Muzik Group.",
+      evenUrl: "https://even.biz/artists/jayparamour",
+      tracks: [
+        { title: "Midnight Velvet (Master)", artist: "Jay Paramour", bpm: 92, freq: 261.63 },
+        { title: "Silk & Static (Acoustic)", artist: "Jay Paramour", bpm: 84, freq: 293.66 }
+      ],
+      drops: [
+        { title: "Velvet Nights EP", type: "Album/EP", price: 12.00, units: 145, feePct: 20 },
+        { title: "Midnight Velvet (Early Single)", type: "Single", price: 4.99, units: 210, feePct: 15 }
+      ],
+      fans: [
+        { name: "Marcus Bell", email: "mbell@example.com", city: "Houston, TX", tier: "VIP Bundle", spent: 35 },
+        { name: "Tasha Monroe", email: "tasha.m@example.com", city: "Atlanta, GA", tier: "Deluxe Early Access", spent: 15 }
+      ],
+      campaigns: [
+        { title: "Velvet Nights 90-Day Rollout", mode: "GOD MODE", status: "Active", budget: 1500 }
+      ],
+      posts: [
+        { platform: "TikTok", pillar: "Falsetto Hook Teaser", caption: "Wait for the bridge on this one... 🎙️✨ #RnB #JayParamour", status: "Scheduled" },
+        { platform: "Instagram Reels", pillar: "Studio BTS", caption: "Late night vocal chain in Studio One. Pre-save link in bio.", status: "Draft" }
+      ],
+      ads: [
+        { name: "IG Reels Retargeting (Houston/ATL)", platform: "Meta Ads", budget: 250, authorized: false }
+      ],
+      crm: [
+        { name: "DJ Smooth (97.9 The Box)", role: "Radio / Media", status: "Follow-Up" },
+        { name: "C Prep Media (Carlos)", role: "Visual Director", status: "Active" }
+      ]
+    },
+    jw: {
+      name: "JW",
+      tagline: "Independent Faith R&B / CHH • Strictly Firewalled",
+      bio: "Purpose-driven Faith R&B and Christian Hip-Hop artist delivering uplifting melodies and testimony-centered songwriting. Strictly firewalled brand.",
+      evenUrl: "https://even.biz/artists/jw-official",
+      tracks: [
+        { title: "Grace Over Noise", artist: "JW", bpm: 88, freq: 220.00 }
+      ],
+      drops: [
+        { title: "Covenant Sessions EP", type: "Album/EP", price: 9.99, units: 88, feePct: 20 }
+      ],
+      fans: [
+        { name: "Devon Carter", email: "dcarter@example.com", city: "Dallas, TX", tier: "Digital Album", spent: 9.99 }
+      ],
+      campaigns: [{ title: "Covenant Sessions Launch", mode: "COMMUNITY BUILDER", status: "Active", budget: 600 }],
+      posts: [{ platform: "YouTube Shorts", pillar: "Testimony & Hook", caption: "Built on faith, forged in the studio.", status: "Scheduled" }],
+      ads: [{ name: "CHH Spotify Listener Lookalike", platform: "Meta Ads", budget: 150, authorized: false }],
+      crm: [{ name: "Kingdom Playlist Curator", role: "Playlist Pitch", status: "Pitched" }]
+    },
+    groove_syndikate: {
+      name: "Groove Syndikate",
+      tagline: "Custom Instrumentals & Commercial Jingles • Pristine Innovationz",
+      bio: "Production powerhouse crafting radio-ready R&B/Trap instrumentals and high-converting commercial jingles for brands and artists.",
+      evenUrl: "https://even.biz/artists/groovesyndikate",
+      tracks: [
+        { title: "Platinum 808 Pack (Demo)", artist: "Groove Syndikate", bpm: 132, freq: 196.00 }
+      ],
+      drops: [
+        { title: "Syndikate Beat Tape Vol. 1", type: "Album/EP", price: 15.00, units: 64, feePct: 20 }
+      ],
+      fans: [
+        { name: "Apex Auto Houston", email: "marketing@apexauto.example", city: "Houston, TX", tier: "Commercial Jingle", spent: 450 }
+      ],
+      campaigns: [{ title: "Local Business Jingle Outreach", mode: "CONVERSION MASTER", status: "Active", budget: 400 }],
+      posts: [{ platform: "Instagram", pillar: "Cookup Reel", caption: "From scratch to radio jingle in 60 seconds.", status: "Scheduled" }],
+      ads: [{ name: "Houston Business Owners Jingle Ad", platform: "Meta Ads", budget: 300, authorized: false }],
+      crm: [{ name: "Houston Food Truck Collective", role: "B2B Client", status: "Proposal Sent" }]
+    }
+  }
+};
+
+let state = JSON.parse(localStorage.getItem("rmms_unified_os_v1") || "null") || structuredClone(DEFAULT_DATA);
+let currentTab = "godmode";
+let isEpkView = false;
+let trackIdx = 0;
+let isPlaying = false;
+let audioCtx = null, osc = null, localAudio = null;
+
+function saveState(){ localStorage.setItem("rmms_unified_os_v1", JSON.stringify(state)); }
+function ws(){ return state.workspaces[state.activeWorkspace]; }
+function logAudit(msg){ state.audit.unshift(`[${new Date().toLocaleTimeString()}] (${ws().name}) ${msg}`); saveState(); }
+
+function initWorkspaceSelect(){
+  const sel = document.getElementById("workspaceSelect");
+  sel.innerHTML = Object.entries(state.workspaces).map(([k,v])=>`<option value="${k}" ${k===state.activeWorkspace?'selected':''}>${v.name}</option>`).join("");
+  document.getElementById("roleSelect").value = state.role;
+  updatePlayerUI();
+}
+
+function switchWorkspace(id){
+  state.activeWorkspace = id;
+  trackIdx = 0;
+  stopAudio();
+  saveState();
+  logAudit("Switched isolated workspace");
+  updatePlayerUI();
+  render();
+}
+
+function toggleViewMode(){
+  isEpkView = !isEpkView;
+  document.getElementById("backOfficeShell").classList.toggle("hidden", isEpkView);
+  document.getElementById("publicEpkShell").classList.toggle("hidden", !isEpkView);
+  document.getElementById("epkToggleBtn").textContent = isEpkView ? "← Back Office HQ" : "Live Fan EPK View";
+  render();
+}
+
+function showTab(tab, btn){
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  render();
+}
+
+function render(){
+  if(isEpkView){ renderPublicEpk(); return; }
+  const el = document.getElementById("mainContent");
+  const w = ws();
+
+  if(currentTab === "godmode"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-lg font-black gold">⚡ GOD MODE — 11-Agent Campaign Orchestrator</h2>
+            <p class="text-xs text-slate-400">Active Isolated Workspace: <strong class="text-white">${w.name}</strong></p>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#D4AF37]/15 gold border border-[#D4AF37]/40">23 Operating Modes</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-3">
+          <select id="gmMode" class="bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs">
+            ${MODES.map(m=>`<option>${m}</option>`).join("")}
+          </select>
+          <input id="gmBrief" placeholder="Campaign goal (e.g. 90-day single rollout + EVEN drop)" class="md:col-span-2 bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <button onclick="runGodMode()" class="bg-gold font-bold text-xs px-5 py-2.5 rounded-lg">Deploy 11-Agent Syndicate</button>
+        <div id="gmOut" class="text-xs text-slate-300 bg-[#050507] border border-[#1E2028] rounded-xl p-4 hidden"></div>
+      </div>
+      <div class="card p-5 space-y-3">
+        <h3 class="text-sm font-bold text-white">Active Workspace Campaigns</h3>
+        <div class="grid md:grid-cols-2 gap-3">
+          ${w.campaigns.map(c=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between items-center">
+            <div><div class="text-xs font-bold text-white">${c.title}</div><div class="text-[11px] text-slate-400">${c.mode} • Budget $${c.budget}</div></div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${c.status}</span>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  }
+  else if(currentTab === "even"){
+    const gross = w.drops.reduce((a,d)=>a + d.price*d.units, 0);
+    const net = w.drops.reduce((a,d)=>a + d.price*d.units*(1 - d.feePct/100), 0);
+    const streamEq = Math.round(net / 0.0035);
+    el.innerHTML = `
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="card p-4"><div class="text-[10px] text-slate-400 uppercase">Gross EVEN Sales</div><div class="text-xl font-black gold">$${gross.toFixed(2)}</div></div>
+        <div class="card p-4"><div class="text-[10px] text-slate-400 uppercase">Net Daily Payout</div><div class="text-xl font-black text-emerald-400">$${net.toFixed(2)}</div></div>
+        <div class="card p-4"><div class="text-[10px] text-slate-400 uppercase">Owned Superfans</div><div class="text-xl font-black text-white">${w.fans.length}</div></div>
+        <div class="card p-4"><div class="text-[10px] text-slate-400 uppercase">Spotify Stream Eq.</div><div class="text-xl font-black text-sky-400">${streamEq.toLocaleString()}</div></div>
+      </div>
+      <div class="card p-5 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold gold">Active EVEN Drops &amp; Luminate Eligibility</h3>
+          <button onclick="exportFansCsv()" class="text-xs px-3 py-1.5 rounded bg-[#14161F] border border-[#D4AF37]/40 gold">Export Superfan CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-[#1E2028]"><tr><th class="py-2">Drop</th><th>Type</th><th>Price</th><th>Units</th><th>Chart Eligibility</th></tr></thead>
+            <tbody>
+              ${w.drops.map(d=>{
+                const elig = d.type==="Album/EP" && d.price>=7.99;
+                return `<tr class="border-b border-[#1E2028]/60"><td class="py-2 font-semibold">${d.title}</td><td>${d.type}</td><td>$${d.price.toFixed(2)}</td><td>${d.units}</td><td><span class="px-2 py-0.5 rounded text-[10px] ${elig?'bg-emerald-500/20 text-emerald-300':'bg-amber-500/20 text-amber-300'}">${elig?'Luminate/Billboard Eligible':'Single (Not Reported)'}</span></td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card p-5 space-y-3">
+        <h3 class="text-sm font-bold text-white">Owned Superfan Vault (First-Party Data)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-[#1E2028]"><tr><th class="py-2">Name</th><th>Email</th><th>City</th><th>Tier</th><th>Total Spent</th></tr></thead>
+            <tbody>
+              ${w.fans.map(f=>`<tr class="border-b border-[#1E2028]/60"><td class="py-2 font-semibold">${f.name}</td><td>${f.email}</td><td>${f.city}</td><td>${f.tier}</td><td class="gold font-bold">$${Number(f.spent).toFixed(2)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+  else if(currentTab === "epk"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-base font-bold gold">🌐 Public Fan Bio &amp; EPK Editor</h2>
+          <button onclick="toggleViewMode()" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">Preview Live Fan EPK</button>
+        </div>
+        <label class="block text-xs text-slate-400">Artist Tagline
+          <input id="epkTagline" value="${w.tagline}" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+        </label>
+        <label class="block text-xs text-slate-400">Official Press Bio
+          <textarea id="epkBio" rows="4" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">${w.bio}</textarea>
+        </label>
+        <button onclick="ws().tagline=document.getElementById('epkTagline').value;ws().bio=document.getElementById('epkBio').value;saveState();logAudit('Updated Public EPK');alert('EPK Saved!')" class="bg-gold text-xs font-bold px-4 py-2 rounded-lg">Save EPK Profile</button>
+      </div>`;
+  }
+  else if(currentTab === "release"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-3">
+        <h2 class="text-base font-bold gold">🚀 30 / 60 / 90-Day Music Release Engine</h2>
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 1–30: Pre-Release</div><p class="text-slate-400">Master delivery, Spotify for Artists pitch, EVEN Early Access drop, 15 short-form hook teasers.</p></div>
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 31–60: Release Window</div><p class="text-slate-400">DSP release day blitz, Meta Reels retargeting, press &amp; DJ service pack, acoustic live session.</p></div>
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 61–90: Catalog Revival</div><p class="text-slate-400">Remix/sped-up drop, fan-generated content push, VIP merch bundle for EVEN superfans.</p></div>
+        </div>
+      </div>`;
+  }
+  else if(currentTab === "social"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <h2 class="text-base font-bold gold">📱 Social Media Command Center</h2>
+        <div class="space-y-2">
+          ${w.posts.map(p=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between items-center text-xs">
+            <div><span class="gold font-bold">${p.platform}</span> • <span class="text-white">${p.pillar}</span><div class="text-slate-400 mt-0.5">${p.caption}</div></div>
+            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">${p.status}</span>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  }
+  else if(currentTab === "ads"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <h2 class="text-base font-bold gold">🎯 Paid Advertising &amp; Mandatory Spend Authorization Gate</h2>
+        ${w.ads.map((a,i)=>`<div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028] flex flex-wrap justify-between items-center gap-3 text-xs">
+          <div><div class="font-bold text-white">${a.name}</div><div class="text-slate-400">${a.platform} • Budget: $${a.budget}</div></div>
+          <button onclick="ws().ads[${i}].authorized=!ws().ads[${i}].authorized;saveState();logAudit('Toggled Ad Spend Gate');render()" class="px-3 py-1.5 rounded-lg font-bold ${a.authorized?'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40':'bg-gold'}">
+            ${a.authorized ? '✓ Authorized to Spend' : 'Authorize Ad Spend'}
+          </button>
+        </div>`).join("")}
+      </div>`;
+  }
+  else if(currentTab === "crm"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-3">
+        <h2 class="text-base font-bold gold">🤝 CRM Contacts &amp; Business Operations</h2>
+        ${w.crm.map(c=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between text-xs">
+          <div><div class="font-bold text-white">${c.name}</div><div class="text-slate-400">${c.role}</div></div>
+          <span class="gold font-semibold">${c.status}</span>
+        </div>`).join("")}
+      </div>`;
+  }
+  else if(currentTab === "analytics"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-base font-bold gold">📊 Executive Analytics &amp; PDF Report</h2>
+          <button onclick="downloadPdfReport()" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">Download PDF Report</button>
+        </div>
+        <canvas id="streamChart" height="110"></canvas>
+      </div>`;
+    new Chart(document.getElementById("streamChart"), {
+      type: "line",
+      data: {
+        labels: ["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6"],
+        datasets: [{ label: w.name + " Weekly Streams (Demo)", data: [1200,2400,3100,4800,6200,8900], borderColor: "#D4AF37", backgroundColor: "rgba(212,175,55,0.12)", fill: true, tension: 0.35 }]
+      },
+      options: { plugins:{ legend:{ labels:{ color:"#E2E8F0" } } }, scales:{ x:{ ticks:{ color:"#94A3B8" } }, y:{ ticks:{ color:"#94A3B8" } } } }
+    });
+  }
+  else if(currentTab === "autopilot"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-base font-bold gold">🛡️ Autopilot Governance &amp; Audit Trail</h2>
+          <button onclick="state.autopilotKillSwitch=!state.autopilotKillSwitch;saveState();logAudit('Toggled Emergency Kill-Switch');render()" class="px-4 py-2 rounded-lg text-xs font-black ${state.autopilotKillSwitch?'bg-red-600 text-white':'bg-[#14161F] border border-red-500/60 text-red-400'}">
+            ${state.autopilotKillSwitch ? '🚨 KILL-SWITCH ENGAGED' : 'Emergency Shutdown Kill-Switch'}
+          </button>
+        </div>
+        <div class="bg-[#050507] border border-[#1E2028] rounded-xl p-3 max-h-60 overflow-y-auto space-y-1 text-[11px] font-mono text-slate-400">
+          ${state.audit.map(a=>`<div>${a}</div>`).join("")}
+        </div>
+      </div>`;
+  }
+}
+
+function renderPublicEpk(){
+  const w = ws();
+  document.getElementById("publicEpkShell").innerHTML = `
+    <div class="card p-6 md:p-8 text-center space-y-4 border-[#D4AF37]/50">
+      <img src="icon-192.png" class="w-20 h-20 mx-auto rounded-2xl border border-[#D4AF37]" />
+      <h1 class="text-3xl font-black tracking-tight text-white">${w.name}</h1>
+      <p class="text-xs uppercase tracking-[0.2em] gold">${w.tagline}</p>
+      <p class="text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">${w.bio}</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="document.getElementById('evenModal').classList.remove('hidden')" class="bg-gold font-black text-xs px-5 py-3 rounded-xl">💎 Get Early Access on EVEN</button>
+        <button onclick="togglePlay()" class="bg-[#14161F] border border-[#D4AF37]/50 text-white font-bold text-xs px-5 py-3 rounded-xl">▶ Play Featured Track</button>
+      </div>
+    </div>
+    <div class="card p-5 space-y-3">
+      <h3 class="text-xs font-bold uppercase tracking-widest gold">Featured Catalog</h3>
+      ${w.tracks.map((t,i)=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between items-center text-xs">
+        <div><div class="font-bold text-white">${t.title}</div><div class="text-slate-400">${t.artist} • ${t.bpm} BPM</div></div>
+        <button onclick="trackIdx=${i};playCurrentTrack()" class="px-3 py-1 rounded bg-gold font-bold text-[11px]">▶ Play</button>
+      </div>`).join("")}
+    </div>`;
+}
+
+function runGodMode(){
+  const mode = document.getElementById("gmMode").value;
+  const brief = document.getElementById("gmBrief").value || "Flagship single launch + EVEN direct-to-fan campaign";
+  const out = document.getElementById("gmOut");
+  out.classList.remove("hidden");
+  out.innerHTML = `<div class="gold font-bold mb-2">[${mode}] Unified 11-Agent Strategy for ${ws().name}</div>
+    <p class="mb-2"><strong>Brief:</strong> ${brief}</p>
+    <ul class="list-disc pl-5 space-y-1 text-slate-300">
+      <li><strong>A&amp;R &amp; Release Engine:</strong> Lock 15s chorus hook for TikTok/Reels; launch EVEN Early Access 14 days pre-DSP.</li>
+      <li><strong>Paid Ads &amp; Compliance:</strong> Route $15/day Meta Reels retargeting (Spend Authorization Gate required before launch).</li>
+      <li><strong>Contradiction Check:</strong> Passed — strict workspace isolation verified for ${ws().name}.</li>
+    </ul>`;
+  ws().campaigns.unshift({ title: brief.slice(0,42), mode, status: "Active", budget: 1000 });
+  saveState();
+  logAudit(`GOD MODE executed (${mode})`);
+}
+
+function completeEvenCheckout(){
+  const name = document.getElementById("efName").value.trim() || "New Superfan";
+  const email = document.getElementById("efEmail").value.trim() || "fan@example.com";
+  const city = document.getElementById("efCity").value.trim() || "Houston, TX";
+  const [price, tier] = document.getElementById("efTier").value.split("|");
+  ws().fans.unshift({ name, email, city, tier, spent: parseFloat(price) });
+  saveState();
+  logAudit(`New EVEN Direct-to-Fan purchase by ${name} ($${price})`);
+  document.getElementById("evenModal").classList.add("hidden");
+  alert("Thank you! Your EVEN Early Access purchase is logged in the Superfan Vault.");
+}
+
+function exportFansCsv(){
+  const rows = [["Name","Email","City","Tier","Total Spent"], ...ws().fans.map(f=>[f.name,f.email,f.city,f.tier,f.spent])];
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = `${state.activeWorkspace}_even_superfans.csv`;
+  a.click();
+}
+
+function downloadPdfReport(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFontSize(16);
+  doc.text(`REAL MINDS MUZIK SYNDICATE — ${ws().name}`, 14, 20);
+  doc.setFontSize(11);
+  doc.text(`Active Campaigns: ${ws().campaigns.length} | Owned Superfans: ${ws().fans.length}`, 14, 32);
+  doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 42);
+  doc.save(`${state.activeWorkspace}_executive_report.pdf`);
+}
+
+function updatePlayerUI(){
+  const t = ws().tracks[trackIdx] || ws().tracks[0];
+  if(!t) return;
+  document.getElementById("nowTitle").textContent = t.title;
+  document.getElementById("nowArtist").textContent = `${t.artist} • ${t.url ? 'Local Audio' : 'Web Audio Synth'}`;
+  document.getElementById("playBtn").textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+  document.getElementById("eqWrap").classList.toggle("playing", isPlaying);
+}
+
+function stopAudio(){
+  if(osc){ try{ osc.stop(); }catch(e){} osc = null; }
+  if(localAudio){ localAudio.pause(); localAudio = null; }
+  isPlaying = false;
+  updatePlayerUI();
+}
+
+function playCurrentTrack(){
+  stopAudio();
+  const t = ws().tracks[trackIdx] || ws().tracks[0];
+  if(!t) return;
+  if(t.url){
+    localAudio = new Audio(t.url);
+    localAudio.play();
+  } else {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = t.freq || 261.63;
+    gain.gain.value = 0.08;
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start();
+  }
+  isPlaying = true;
+  updatePlayerUI();
+}
+
+function togglePlay(){ isPlaying ? stopAudio() : playCurrentTrack(); }
+function nextTrack(){ trackIdx = (trackIdx + 1) % ws().tracks.length; playCurrentTrack(); }
+function prevTrack(){ trackIdx = (trackIdx - 1 + ws().tracks.length) % ws().tracks.length; playCurrentTrack(); }
+
+function uploadLocalTrack(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  ws().tracks.unshift({ title: file.name, artist: ws().name, bpm: 100, url: URL.createObjectURL(file) });
+  trackIdx = 0;
+  playCurrentTrack();
+  render();
+}
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+initWorkspaceSelect();
+render();
+</script>
+</body>
+</html>
