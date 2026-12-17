@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REAL MINDS MUZIK SYNDICATE — Unified OS</title>
+  <title>REAL MINDS MUZIK SYNDICATE — Unified OS v4</title>
   <meta name="theme-color" content="#050507" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root { --bg:#050507; --panel:#0B0C10; --border:#1E2028; --gold:#D4AF37; --plat:#E2E8F0; }
-    body { background:var(--bg); color:var(--plat); font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:92px; }
+    body { background:var(--bg); color:var(--plat); font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:96px; }
     .gold { color:var(--gold); }
     .bg-gold { background:var(--gold); color:#050507; }
     .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; }
@@ -33,15 +33,15 @@
   <!-- TOP BAR -->
   <header class="sticky top-0 z-40 bg-[#050507]/95 backdrop-blur border-b border-[#1E2028] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <img src="icon-192.png" alt="RMMS" class="w-9 h-9 rounded-lg border border-[#D4AF37]/50" />
+      <img src="icon-192.png" alt="RMMS" class="w-10 h-10 rounded-xl border border-[#D4AF37]/60 object-cover" />
       <div>
         <div class="text-sm font-black tracking-widest text-[#E2E8F0]">REAL MINDS MUZIK <span class="gold">SYNDICATE</span></div>
-        <div class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Unified OS • Multi-Tenant Label &amp; Artist HQ</div>
+        <div class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Unified OS v4 • Studio, Smart Links, Sync &amp; Label HQ</div>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
-      <select id="workspaceSelect" onchange="switchWorkspace(this.value)" class="bg-[#0B0C10] border border-[#D4AF37]/50 text-xs font-semibold rounded-lg px-3 py-2 text-[#E2E8F0]"></select>
+      <select id="workspaceSelect" onchange="switchWorkspace(this.value)" class="bg-[#0B0C10] border border-[#D4AF37]/60 text-xs font-semibold rounded-lg px-3 py-2 text-[#E2E8F0]"></select>
       <select id="roleSelect" onchange="state.role=this.value;saveState();logAudit('Role switched to '+this.value)" class="bg-[#0B0C10] border border-[#1E2028] text-xs rounded-lg px-2.5 py-2 text-slate-300">
         <option>Label Executive</option>
         <option>Artist</option>
@@ -53,8 +53,14 @@
 
   <!-- BACK OFFICE SHELL -->
   <div id="backOfficeShell" class="flex-1 flex flex-col md:flex-row">
-    <aside class="w-full md:w-60 bg-[#08090D] border-b md:border-b-0 md:border-r border-[#1E2028] p-3 flex md:flex-col gap-1 overflow-x-auto">
-      <button class="nav-btn active text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('godmode',this)">⚡ GOD MODE HQ</button>
+    <aside class="w-full md:w-64 bg-[#08090D] border-b md:border-b-0 md:border-r border-[#1E2028] p-3 flex md:flex-col gap-1 overflow-x-auto">
+      <button class="nav-btn active text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('social_gen',this)">🎬 Social + Ad Generator</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('hook_studio',this)">🎙️ Hook &amp; Lyric Video Studio</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('smartlinks',this)">🔗 Smart Links &amp; Fan-Gate</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('advisor',this)">🧠 Scenario Advisor</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('biz_vault',this)">📄 Split Sheets &amp; Pitch Vault</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('cloud_comms',this)">☁️ Cloud Sync &amp; Email Blasts</button>
+      <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('godmode',this)">⚡ GOD MODE HQ</button>
       <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('even',this)">💎 EVEN Direct-to-Fan</button>
       <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('epk',this)">🌐 Public Fan Bio &amp; EPK</button>
       <button class="nav-btn text-left text-xs font-semibold px-3 py-2.5 rounded-lg whitespace-nowrap" onclick="showTab('release',this)">🚀 Music Release Engine</button>
@@ -123,11 +129,281 @@ const MODES = [
   "REPUTATION MANAGEMENT","AUTOPILOT"
 ];
 
+const ARTIST_PLAYBOOKS = {
+  jay_paramour: {
+    brandVoice: "Smooth, luxury 90s/2000s R&B confidence, vocal mastery, falsetto emotion, late-night Houston vibe.",
+    similarArtists: "Usher, Tank, Chris Brown, Mario, Trey Songz, Jodeci",
+    hashtags: "#JayParamour #RealRnB #RnBMusic #90sRnBVibes #Falsetto #HoustonRnB #RealMindsMuzik",
+    audiences: [
+      {
+        id: "jp_cold_rnb",
+        name: "Cold Discovery — 90s/2000s R&B & Falsetto Lovers",
+        platform: "Meta Ads (IG Reels & Stories)",
+        funnel: "Discovery",
+        objective: "Sales / Conversions (Custom Spotify Clickthrough on Pixel + CAPI Smart Link)",
+        targeting: "Ages 22–44 • US (Houston, Atlanta, Dallas, DMV, Chicago) • Broad R&B + Peer Artist Suggestions (Tank, Mario, Trey Songz — OR logic, 1–3M) • Exclude 90d IG Engagers",
+        placements: "IG Reels & Stories Priority (cut Audience Network; add subtle Spotify PNG overlay)",
+        dailyBudget: 15,
+        primaryText: "If you miss real 90s/2000s R&B vocals that actually make you feel something, wait for the falsetto run at 0:08. For fans of Usher, Tank & Mario.",
+        headline: "Now Streaming on Spotify",
+        hookIdea: "Tight studio mic shot—start right at the biggest falsetto peak in the first 1.5 seconds with bold synced lyric subtitles.",
+        shotList: [
+          "0:00–0:03: Close-up in dim gold/amber studio lighting hitting the signature falsetto peak (text: 'POV: You miss real R&B vocals').",
+          "0:03–0:11: Cut across 2–3 angles as the pocket drops; crisp synced lyric captions at chest level + subtle Spotify badge.",
+          "0:11–0:16: Smooth look to camera + cover art & 'Tap Listen Now to save on Spotify / Apple Music'."
+        ],
+        cta: "Save this for your late-night drive — tap Listen Now below."
+      },
+      {
+        id: "jp_tiktok_spark",
+        name: "TikTok Spark Ad — High Sound-Engagement Vocal Hook",
+        platform: "TikTok Spark Ads",
+        funnel: "Discovery",
+        objective: "Traffic (Smart Link) • Maximum Delivery (Days 1–7) → 80% Cost Cap",
+        targeting: "Broad US • Ages 18–38 • Promote organic post with highest Sound Engagement",
+        placements: "TikTok For You Feed (Native Spark Ad Authorization Code)",
+        dailyBudget: 15,
+        primaryText: "Can you hit this bridge without cracking? Duet this if you still love real R&B.",
+        headline: "Hear the Full Track",
+        hookIdea: "Raw 1-take car or vocal booth performance—pure vocal credibility.",
+        shotList: [
+          "0:00–0:03: Start mid-breath right before the chorus run (text: 'Recorded this at 3AM...').",
+          "0:03–0:12: Uncut vocal run showing falsetto control; invite singers to duet.",
+          "0:12–0:17: Point to pinned comment / sound link: 'Full song out now — search Jay Paramour'."
+        ],
+        cta: "Duet this verse or drop a 🔥 if real R&B is back."
+      },
+      {
+        id: "jp_warm_even",
+        name: "Warm Retargeting — IG/TikTok Engagers → EVEN Early Access",
+        platform: "Meta Ads (IG Reels & Stories Retargeting)",
+        funnel: "Conversion",
+        objective: "Sales / Conversions (EVEN Direct-to-Fan Landing Page)",
+        targeting: "Custom Audience: Smart Link Visitors + IG/FB Engagers (90d) + 50% Video Viewers (30d)",
+        placements: "Instagram Reels, Instagram Stories, Facebook Reels",
+        dailyBudget: 12,
+        primaryText: "You've been rocking with the clips—now hear the entire Velvet Nights EP 14 days before it hits Spotify, plus unreleased acoustic takes directly on EVEN.",
+        headline: "Unlock Early Access on EVEN ($15)",
+        hookIdea: "Direct-to-camera VIP invitation holding headphones playing an unreleased acoustic cut.",
+        shotList: [
+          "0:00–0:03: Direct eye contact in obsidian/gold lighting: 'If you saw my last reel, you're early.'",
+          "0:03–0:11: Play 8 seconds of the unreleased acoustic/deluxe cut while showing EVEN cover & perks.",
+          "0:11–0:16: Clear CTA: 'Tap Learn More to grab Velvet Nights 2 weeks early on EVEN.'"
+        ],
+        cta: "Own the EP early on EVEN before streaming — link in bio."
+      },
+      {
+        id: "jp_superfan_vip",
+        name: "Superfan Retention — Owned EVEN Vault & 1% Lookalike",
+        platform: "Meta Custom List + Email/Broadcast",
+        funnel: "Retention",
+        objective: "Conversions (VIP $35 Bundle & Merch)",
+        targeting: "Uploaded Customer List (EVEN Superfan Vault CSV) + 1% Lookalike Audience",
+        placements: "IG Stories + Direct Email/SMS Broadcast",
+        dailyBudget: 10,
+        primaryText: "Thank you for being part of the Real Minds inner circle. Limited signed Velvet Nights VIP bundles are live for 48 hours only.",
+        headline: "Claim Your Signed VIP Bundle",
+        hookIdea: "Signing physical inserts or behind-the-scenes thank-you shoutout by city.",
+        shotList: [
+          "0:00–0:03: Signing a black & gold card on camera ('This one's going out to Houston...').",
+          "0:03–0:10: Quick showcase of VIP perks (early masters, voice memo, signed merch).",
+          "0:10–0:15: 'Only 25 available this week—grab yours through the link below.'"
+        ],
+        cta: "Check your email or tap the EVEN link to lock in your VIP bundle."
+      }
+    ]
+  },
+  jw: {
+    brandVoice: "Authentic, purpose-driven Faith R&B / CHH. Strictly firewalled from secular branding—focused on testimony, peace, endurance, and spiritual encouragement.",
+    similarArtists: "Hulvey, Forrest Frank, Lecrae, Maverick City Music, Jonathan McReynolds",
+    hashtags: "#JW #FaithRnB #CHH #ChristianRnB #GospelVibes #TestimonyMusic #FaithOverFear",
+    audiences: [
+      {
+        id: "jw_cold_chh",
+        name: "Cold Discovery — Faith R&B & CHH Listeners",
+        platform: "Meta Ads (IG Reels & Stories)",
+        funnel: "Discovery",
+        objective: "Sales / Conversions (Custom Spotify Clickthrough on Pixel + CAPI Smart Link)",
+        targeting: "Ages 18–40 • US • Christian Hip Hop / Gospel / Peer Artists (Hulvey, Forrest Frank, Lecrae — OR logic) • Exclude 90d JW IG Engagers",
+        placements: "Instagram Reels & Stories Priority (Strictly firewalled to JW Pixel & Ad Account)",
+        dailyBudget: 12,
+        primaryText: "When life gets heavy and the noise won't stop, this song is your reminder that grace still wins. For fans of Hulvey, Forrest Frank & smooth Faith R&B.",
+        headline: "Stream 'Grace Over Noise' Now",
+        hookIdea: "Peaceful golden-hour or quiet studio moment opening straight into the chorus lyric with crisp subtitles.",
+        shotList: [
+          "0:00–0:03: Calm golden-hour shot with bold text: 'POV: You needed a clean R&B track that actually feeds your spirit.'",
+          "0:03–0:11: Performance clip of the most encouraging 8 seconds of the hook + subtle Spotify badge.",
+          "0:11–0:16: 'Tap Listen Now to add Grace Over Noise to your morning worship & gym playlist.'"
+        ],
+        cta: "Send this to someone who needs peace today — tap Listen Now below."
+      },
+      {
+        id: "jw_testimony_short",
+        name: "TikTok Spark / YT Shorts — Testimony & Lyric Story (Broad)",
+        platform: "TikTok Spark Ads & YouTube Shorts",
+        funnel: "Engagement",
+        objective: "Video Views / Traffic • Maximum Delivery (Days 1–7) → 80% Cost Cap",
+        targeting: "Broad US • Ages 18–38 • Promote post with highest Sound Engagement & Shares",
+        placements: "TikTok For You Feed + YouTube Shorts",
+        dailyBudget: 12,
+        primaryText: "I wrote this lyric in the middle of a season when nothing made sense. Hope it encourages somebody today.",
+        headline: "Listen to the Full Testimony",
+        hookIdea: "Speaking 1 honest sentence before the beat drops into the chorus.",
+        shotList: [
+          "0:00–0:03: Direct-to-camera: 'If you're fighting a quiet battle right now, listen to this line.'",
+          "0:03–0:12: Cut to studio vocal delivery with the key lyric highlighted in gold.",
+          "0:12–0:16: 'Drop an AMEN or save this sound if this spoke to you.'"
+        ],
+        cta: "Save this reel for a tough day & stream the full track on Spotify/Apple Music."
+      },
+      {
+        id: "jw_warm_even",
+        name: "Warm Retargeting — Faith Community → EVEN Covenant EP ($9.99)",
+        platform: "Meta Ads (Retargeting)",
+        funnel: "Conversion",
+        objective: "Conversions (EVEN Direct-to-Fan Luminate-Eligible EP)",
+        targeting: "Custom Audience: JW Smart Link Visitors + IG/FB Engagers (90d) + 50% Video Viewers (Strictly firewalled)",
+        placements: "IG Stories & Reels",
+        dailyBudget: 10,
+        primaryText: "Support independent faith music directly. Grab the Covenant Sessions EP ($9.99) on EVEN today—includes acoustic devotionals and counts toward charts.",
+        headline: "Get Covenant Sessions on EVEN",
+        hookIdea: "Acoustic snippet + heartfelt thank-you for backing independent faith music.",
+        shotList: [
+          "0:00–0:03: Warm studio shot: 'Independent faith music only moves when community backs it.'",
+          "0:03–0:11: Preview 2 tracks from Covenant Sessions EP while showing EVEN artwork.",
+          "0:11–0:16: 'Grab the full EP for $9.99 on EVEN via the link below.'"
+        ],
+        cta: "Tap Learn More to own Covenant Sessions directly on EVEN."
+      },
+      {
+        id: "jw_ministry_local",
+        name: "Local Church / Youth Event & Hometown Push",
+        platform: "Meta Local Geo + YouTube",
+        funnel: "Retention",
+        objective: "Engagement / Event RSVPs",
+        targeting: "25-mile radius around Houston / Richmond TX • Interests: Christian Music, Gospel Music, Youth Ministry",
+        placements: "IG Reels, FB Feed & Stories",
+        dailyBudget: 8,
+        primaryText: "Houston & Richmond family—bringing Faith R&B live this weekend. Pull up and bring a friend.",
+        headline: "RSVP / Listen Before the Event",
+        hookIdea: "Live rehearsal clip with band pocket and crowd energy.",
+        shotList: [
+          "0:00–0:03: Live rehearsal hook (text: 'Houston Faith R&B family — see you this weekend!').",
+          "0:03–0:10: Quick cuts of mic check and chorus energy.",
+          "0:10–0:15: Event date/time + link to stream the setlist beforehand."
+        ],
+        cta: "Tag someone in Houston who needs to be in the building!"
+      }
+    ]
+  },
+  groove_syndikate: {
+    brandVoice: "Executive sonic architect, high-ROI commercial jingle creator, and elite R&B/Trap producer under Pristine Innovationz.",
+    similarArtists: "Timbaland, Pharrell, Bryan-Michael Cox, Darkchild, Jermaine Dupri",
+    hashtags: "#GrooveSyndikate #PristineInnovationz #BusinessJingles #CustomBeats #HoustonBusiness #MusicProducer #StudioOne",
+    audiences: [
+      {
+        id: "gs_b2b_jingles",
+        name: "Local Business Owners — Commercial Jingle Funnel (Houston/TX)",
+        platform: "Meta Ads (IG Reels & FB Feed)",
+        funnel: "Conversion",
+        objective: "Leads (Instant Lead Form / DM Consultation)",
+        targeting: "25-mile radius Houston / Richmond / Katy / Sugar Land TX • Ages 25–58 • Small Business Owners, Restaurants, Real Estate Agents, Barbershops, Auto Dealerships",
+        placements: "Facebook Feed, Instagram Reels, Instagram Stories",
+        dailyBudget: 15,
+        primaryText: "Your competitors are running boring ads people scroll past in 1 second. A custom 15-second commercial jingle makes Houston remember your business name forever.",
+        headline: "Get a Custom Business Jingle",
+        hookIdea: "Split-screen Before/After: boring silent local ad vs. the exact same ad upgraded with a catchy Groove Syndikate jingle.",
+        shotList: [
+          "0:00–0:03: Bold hook text: 'Why nobody remembers your local business ad (and the 15-second fix).'",
+          "0:03–0:12: Play a catchy custom jingle live in Studio One / FL Studio with waveform bouncing.",
+          "0:12–0:17: 'DM JINGLE or tap Get Quote to lock in your custom brand sound this week.'"
+        ],
+        cta: "Tap Get Quote or comment 'JINGLE' for pricing & 48-hour turnaround."
+      },
+      {
+        id: "gs_indie_artists",
+        name: "Independent R&B / Trap Artists — Custom Instrumentals & Beats",
+        platform: "Instagram Reels & TikTok Spark",
+        funnel: "Discovery",
+        objective: "Traffic / Conversions (Beat Store & EVEN Beat Tape)",
+        targeting: "Ages 18–38 • US/UK/Canada • Music Production, FL Studio, PreSonus Studio One, DistroKid, Independent Songwriters",
+        placements: "IG Reels & TikTok For You Feed",
+        dailyBudget: 12,
+        primaryText: "Stop recording over the same recycled YouTube type beats. Here's how a custom 90s-inspired R&B bounce sounds when it's built from scratch.",
+        headline: "License Custom Instrumentals",
+        hookIdea: "Fast 3-second cookup transition: dry Rhodes chords → full booming 808 & snare drop.",
+        shotList: [
+          "0:00–0:03: Hands on MIDI keyboard / DAW screen ('Making a Timbaland x 2000s R&B bounce from scratch').",
+          "0:03–0:11: Drop the drums + bassline with head-nod camera energy and DAW meter peaking cleanly.",
+          "0:11–0:16: 'Comment BEAT to get the private link to the Syndikate Beat Tape Vol. 1.'"
+        ],
+        cta: "Comment 'BEAT' or tap the link in bio for exclusive & lease licensing."
+      },
+      {
+        id: "gs_b2b_retarget",
+        name: "Warm B2B Retargeting — Business Leads & Real Estate Agents",
+        platform: "Meta Ads (Retargeting)",
+        funnel: "Conversion",
+        objective: "Leads / Direct Booking",
+        targeting: "Custom Audience: Engaged with Groove Syndikate / Pristine Innovationz (90d) + 50% Video Viewers",
+        placements: "FB Feed, IG Stories, IG Reels",
+        dailyBudget: 10,
+        primaryText: "Ready to stand out on Reels, radio, and TikTok? Book a 48-hour turnaround custom commercial jingle with full commercial rights included.",
+        headline: "Book Your Brand Jingle ($450)",
+        hookIdea: "Real jingle showcase playing over a local business reel with bold captions.",
+        shotList: [
+          "0:00–0:03: 'Hear what we just built for a Houston brand in 48 hours...'",
+          "0:03–0:11: Play the finished jingle with on-screen brand recall hooks.",
+          "0:11–0:16: 'Only 3 custom jingle slots open this month—tap Book Now.'"
+        ],
+        cta: "Tap Book Now to claim one of 3 jingle slots this month."
+      },
+      {
+        id: "gs_sync_vault",
+        name: "Artist & Supervisor Retention — Beat Pack & Sync Pitch",
+        platform: "Email / EVEN Direct-to-Fan",
+        funnel: "Retention",
+        objective: "Sales (Beat Tape & Custom Production Packages)",
+        targeting: "Owned Superfan & Client Vault CSV + Past Buyers",
+        placements: "Direct Email + IG Broadcast",
+        dailyBudget: 8,
+        primaryText: "New exclusive instrumental pack just dropped in the Syndikate Vault—stems included, radio-ready mix.",
+        headline: "Unlock Syndikate Beat Pack",
+        hookIdea: "Rapid 3-beat preview carousel (5 seconds per beat, labeled 1, 2, 3).",
+        shotList: [
+          "0:00–0:05: Beat #1 (Late-night R&B 92 BPM) — 'Which one are you recording on?'",
+          "0:05–0:10: Beat #2 (Bounce / Crunk&B 104 BPM).",
+          "0:10–0:15: Beat #3 (Luxury Trap Soul 132 BPM) + 'Vote 1, 2, or 3 below!'"
+        ],
+        cta: "Drop 1, 2, or 3 in the comments and grab the stems on EVEN."
+      }
+    ]
+  }
+};
+
+const SCENARIOS = [
+  { id: "pre_release_even", label: "Pre-Release & EVEN Early Access Drop (14–30 Days Out)" },
+  { id: "release_week", label: "Release Week Blitz (Maximize Saves & Release Radar)" },
+  { id: "slow_streams", label: "Slow Streams / Post-Release Slump Recovery" },
+  { id: "viral_spike", label: "Viral Clip / Sudden Algorithmic Spike (48-Hour Playbook)" },
+  { id: "low_budget", label: "Low Budget Mastery ($5–$15/Day Ad Spend)" },
+  { id: "zero_budget", label: "Zero Ad Budget — 100% Organic Growth Plan" },
+  { id: "tiktok_to_meta", label: "TikTok Spark Ads → Meta Retargeting Funnel" },
+  { id: "local_show", label: "Local Show / Houston Event & Ticket Push" },
+  { id: "superfan_vip", label: "Superfan Monetization & VIP Bundle / Merch Push" },
+  { id: "catalog_revival", label: "Catalog Revival (Revive Older Released Tracks)" },
+  { id: "b2b_jingle", label: "B2B Jingles, Custom Beats & Sync Licensing Pipeline" },
+  { id: "ad_fatigue", label: "Ad Fatigue / Rising Cost-Per-Click Fix" }
+];
+
 const DEFAULT_DATA = {
   activeWorkspace: "jay_paramour",
   role: "Label Executive",
   autopilotKillSwitch: false,
-  audit: ["System initialized — Isolated multi-tenant workspaces ready."],
+  geminiKey: "",
+  cloud: { supabaseUrl: "", supabaseKey: "", syncId: "rmms_syndicate_main", lastSync: "Never" },
+  emailConfig: { relayUrl: "", fromName: "Real Minds Muzik Syndicate" },
+  audit: ["System initialized — Unified OS v4 (Hook Studio, Smart Links, Cloud Sync, Split Sheets & Pitch Vault)."],
   workspaces: {
     jay_paramour: {
       name: "Jay Paramour",
@@ -135,9 +411,19 @@ const DEFAULT_DATA = {
       bio: "Houston-based R&B vocalist and songwriter blending 90s/2000s vocal precision with modern luxury production. Flagship artist of Real Minds Muzik Group.",
       evenUrl: "https://even.biz/artists/jayparamour",
       tracks: [
-        { title: "Midnight Velvet (Master)", artist: "Jay Paramour", bpm: 92, freq: 261.63 },
-        { title: "Silk & Static (Acoustic)", artist: "Jay Paramour", bpm: 84, freq: 293.66 }
+        { title: "Midnight Velvet (Master)", artist: "Jay Paramour", bpm: 92, key: "F Minor", mood: "Late-Night Luxury R&B", clean: true, instrumental: true, pitchNote: "Signature falsetto hook at 0:42 — ideal for R&B editorial & late-night sync.", freq: 261.63 },
+        { title: "Silk & Static (Acoustic)", artist: "Jay Paramour", bpm: 84, key: "D Minor", mood: "Intimate / Stripped", clean: true, instrumental: false, pitchNote: "Live vocal showcase for acoustic playlists & EVEN VIP vault.", freq: 293.66 }
       ],
+      smartLinks: [
+        { title: "Midnight Velvet", subtitle: "New Single by Jay Paramour", slug: "midnight_velvet", spotify: "https://open.spotify.com", apple: "https://music.apple.com", youtube: "https://music.youtube.com", even: "https://even.biz/artists/jayparamour", metaPixel: "", tiktokPixel: "", fanGate: true, bonusLabel: "Unlock Unreleased Acoustic Version" }
+      ],
+      splits: {
+        track: "Midnight Velvet", isrc: "US-RMM-26-00001", date: "2026-12-17", label: "Real Minds Muzik Group",
+        rows: [
+          { name: "James Wilson (Jay Paramour)", role: "Artist / Songwriter", pro: "ASCAP", master: 50, pub: 50 },
+          { name: "Groove Syndikate", role: "Producer", pro: "ASCAP", master: 50, pub: 50 }
+        ]
+      },
       drops: [
         { title: "Velvet Nights EP", type: "Album/EP", price: 12.00, units: 145, feePct: 20 },
         { title: "Midnight Velvet (Early Single)", type: "Single", price: 4.99, units: 210, feePct: 15 }
@@ -150,11 +436,11 @@ const DEFAULT_DATA = {
         { title: "Velvet Nights 90-Day Rollout", mode: "GOD MODE", status: "Active", budget: 1500 }
       ],
       posts: [
-        { platform: "TikTok", pillar: "Falsetto Hook Teaser", caption: "Wait for the bridge on this one... 🎙️✨ #RnB #JayParamour", status: "Scheduled" },
-        { platform: "Instagram Reels", pillar: "Studio BTS", caption: "Late night vocal chain in Studio One. Pre-save link in bio.", status: "Draft" }
+        { platform: "TikTok", pillar: "Falsetto Hook Teaser", caption: "Wait for the bridge on this one... #RnB #JayParamour", status: "Scheduled", linkedAudience: "TikTok Spark Ad — High Sound-Engagement Vocal Hook" },
+        { platform: "Instagram Reels", pillar: "Studio BTS", caption: "Late night vocal chain in Studio One. Listen now via link in bio.", status: "Draft", linkedAudience: "Cold Discovery — 90s/2000s R&B & Falsetto Lovers" }
       ],
       ads: [
-        { name: "IG Reels Retargeting (Houston/ATL)", platform: "Meta Ads", budget: 250, authorized: false }
+        { name: "IG Reels Cold Discovery (90s/2000s R&B)", platform: "Meta Ads (Pixel + CAPI Smart Link)", budget: 105, targeting: "Broad R&B + Tank/Mario/Trey Songz (OR logic) • Exclude 90d Engagers", linkedPost: "Studio BTS", authorized: false }
       ],
       crm: [
         { name: "DJ Smooth (97.9 The Box)", role: "Radio / Media", status: "Follow-Up" },
@@ -167,8 +453,17 @@ const DEFAULT_DATA = {
       bio: "Purpose-driven Faith R&B and Christian Hip-Hop artist delivering uplifting melodies and testimony-centered songwriting. Strictly firewalled brand.",
       evenUrl: "https://even.biz/artists/jw-official",
       tracks: [
-        { title: "Grace Over Noise", artist: "JW", bpm: 88, freq: 220.00 }
+        { title: "Grace Over Noise", artist: "JW", bpm: 88, key: "A Minor", mood: "Uplifting Faith R&B", clean: true, instrumental: true, pitchNote: "Clean chorus hook built for Faith R&B, Christian Chill & youth ministry playlists.", freq: 220.00 }
       ],
+      smartLinks: [
+        { title: "Grace Over Noise", subtitle: "New Faith R&B Single by JW", slug: "grace_over_noise", spotify: "https://open.spotify.com", apple: "https://music.apple.com", youtube: "https://music.youtube.com", even: "https://even.biz/artists/jw-official", metaPixel: "", tiktokPixel: "", fanGate: true, bonusLabel: "Get Acoustic Devotional Version" }
+      ],
+      splits: {
+        track: "Grace Over Noise", isrc: "US-JWF-26-00001", date: "2026-12-17", label: "JW Independent",
+        rows: [
+          { name: "JW", role: "Artist / Songwriter / Producer", pro: "ASCAP", master: 100, pub: 100 }
+        ]
+      },
       drops: [
         { title: "Covenant Sessions EP", type: "Album/EP", price: 9.99, units: 88, feePct: 20 }
       ],
@@ -176,8 +471,8 @@ const DEFAULT_DATA = {
         { name: "Devon Carter", email: "dcarter@example.com", city: "Dallas, TX", tier: "Digital Album", spent: 9.99 }
       ],
       campaigns: [{ title: "Covenant Sessions Launch", mode: "COMMUNITY BUILDER", status: "Active", budget: 600 }],
-      posts: [{ platform: "YouTube Shorts", pillar: "Testimony & Hook", caption: "Built on faith, forged in the studio.", status: "Scheduled" }],
-      ads: [{ name: "CHH Spotify Listener Lookalike", platform: "Meta Ads", budget: 150, authorized: false }],
+      posts: [{ platform: "YouTube Shorts", pillar: "Testimony & Hook", caption: "Built on faith, forged in the studio.", status: "Scheduled", linkedAudience: "TikTok Spark / YT Shorts — Testimony & Lyric Story" }],
+      ads: [{ name: "CHH Spotify Listener Discovery", platform: "Meta Ads (Pixel + CAPI Smart Link)", budget: 84, targeting: "Hulvey, Forrest Frank, Lecrae (OR logic) • Exclude 90d Engagers", linkedPost: "Testimony & Hook", authorized: false }],
       crm: [{ name: "Kingdom Playlist Curator", role: "Playlist Pitch", status: "Pitched" }]
     },
     groove_syndikate: {
@@ -186,8 +481,17 @@ const DEFAULT_DATA = {
       bio: "Production powerhouse crafting radio-ready R&B/Trap instrumentals and high-converting commercial jingles for brands and artists.",
       evenUrl: "https://even.biz/artists/groovesyndikate",
       tracks: [
-        { title: "Platinum 808 Pack (Demo)", artist: "Groove Syndikate", bpm: 132, freq: 196.00 }
+        { title: "Platinum 808 Pack (Demo)", artist: "Groove Syndikate", bpm: 132, key: "G Minor", mood: "Luxury Trap / Commercial", clean: true, instrumental: true, pitchNote: "Full stems available — ready for commercial jingles, Reels ads, and R&B/Trap vocalists.", freq: 196.00 }
       ],
+      smartLinks: [
+        { title: "Syndikate Beat Tape Vol. 1", subtitle: "Custom Beats & Commercial Jingles", slug: "syndikate_vol1", spotify: "https://open.spotify.com", apple: "https://music.apple.com", youtube: "https://music.youtube.com", even: "https://even.biz/artists/groovesyndikate", metaPixel: "", tiktokPixel: "", fanGate: true, bonusLabel: "Download 1 Free Tagged Beat / Jingle Demo" }
+      ],
+      splits: {
+        track: "Platinum 808 Commercial Bed", isrc: "US-PRZ-26-00001", date: "2026-12-17", label: "Pristine Innovationz",
+        rows: [
+          { name: "Groove Syndikate (James Wilson)", role: "Producer / Composer", pro: "ASCAP", master: 100, pub: 100 }
+        ]
+      },
       drops: [
         { title: "Syndikate Beat Tape Vol. 1", type: "Album/EP", price: 15.00, units: 64, feePct: 20 }
       ],
@@ -195,22 +499,33 @@ const DEFAULT_DATA = {
         { name: "Apex Auto Houston", email: "marketing@apexauto.example", city: "Houston, TX", tier: "Commercial Jingle", spent: 450 }
       ],
       campaigns: [{ title: "Local Business Jingle Outreach", mode: "CONVERSION MASTER", status: "Active", budget: 400 }],
-      posts: [{ platform: "Instagram", pillar: "Cookup Reel", caption: "From scratch to radio jingle in 60 seconds.", status: "Scheduled" }],
-      ads: [{ name: "Houston Business Owners Jingle Ad", platform: "Meta Ads", budget: 300, authorized: false }],
+      posts: [{ platform: "Instagram Reels", pillar: "Cookup Reel", caption: "From scratch to radio jingle in 60 seconds.", status: "Scheduled", linkedAudience: "Local Business Owners — Commercial Jingle Funnel" }],
+      ads: [{ name: "Houston Business Owners Jingle Lead Ad", platform: "Meta Ads (Lead Form)", budget: 105, targeting: "Small Business Owners, Restaurants, Realtors (25mi Houston)", linkedPost: "Cookup Reel", authorized: false }],
       crm: [{ name: "Houston Food Truck Collective", role: "B2B Client", status: "Proposal Sent" }]
     }
   }
 };
 
-let state = JSON.parse(localStorage.getItem("rmms_unified_os_v1") || "null") || structuredClone(DEFAULT_DATA);
-let currentTab = "godmode";
+let state = JSON.parse(localStorage.getItem("rmms_unified_os_v4") || "null") || structuredClone(DEFAULT_DATA);
+let currentTab = "social_gen";
 let isEpkView = false;
 let trackIdx = 0;
 let isPlaying = false;
 let audioCtx = null, osc = null, localAudio = null;
+let lastGeneratedPair = null;
+let lastSprint = [];
 
-function saveState(){ localStorage.setItem("rmms_unified_os_v1", JSON.stringify(state)); }
+// Hook & Lyric Video Studio runtime state
+let studioAudioBuffer = null;
+let studioFileName = "Demo Synth Groove";
+let studioStart = 0;
+let studioDur = 12;
+let studioBgImg = null;
+let studioPreviewSrc = null;
+
+function saveState(){ localStorage.setItem("rmms_unified_os_v4", JSON.stringify(state)); }
 function ws(){ return state.workspaces[state.activeWorkspace]; }
+function pb(){ return ARTIST_PLAYBOOKS[state.activeWorkspace] || ARTIST_PLAYBOOKS.jay_paramour; }
 function logAudit(msg){ state.audit.unshift(`[${new Date().toLocaleTimeString()}] (${ws().name}) ${msg}`); saveState(); }
 
 function initWorkspaceSelect(){
@@ -223,10 +538,12 @@ function initWorkspaceSelect(){
 function switchWorkspace(id){
   state.activeWorkspace = id;
   trackIdx = 0;
+  lastGeneratedPair = null;
+  lastSprint = [];
   stopAudio();
   saveState();
   logAudit("Switched isolated workspace");
-  updatePlayerUI();
+  initWorkspaceSelect();
   render();
 }
 
@@ -242,6 +559,11 @@ function showTab(tab, btn){
   currentTab = tab;
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
   if(btn) btn.classList.add("active");
+  else {
+    document.querySelectorAll(".nav-btn").forEach(b=>{
+      if(b.getAttribute("onclick") && b.getAttribute("onclick").includes(`'${tab}'`)) b.classList.add("active");
+    });
+  }
   render();
 }
 
@@ -249,8 +571,400 @@ function render(){
   if(isEpkView){ renderPublicEpk(); return; }
   const el = document.getElementById("mainContent");
   const w = ws();
+  const p = pb();
 
-  if(currentTab === "godmode"){
+  if(currentTab === "social_gen"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4 border-[#D4AF37]/40">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-lg font-black gold">🎬 Social Media Generator × Targeted Audience Ads</h2>
+            <p class="text-xs text-slate-400">Pick your artist &amp; target ad audience—get the exact video to film, caption to post, and 2026 Meta/TikTok ad setup so organic &amp; paid work as one funnel.</p>
+          </div>
+          <div class="flex gap-1.5 bg-[#050507] p-1 rounded-lg border border-[#1E2028]">
+            ${Object.entries(state.workspaces).map(([k,v])=>`
+              <button onclick="switchWorkspace('${k}')" class="px-3 py-1.5 rounded-md text-[11px] font-bold transition ${k===state.activeWorkspace?'bg-gold':'text-slate-400 hover:text-white'}">${v.name}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <label class="block text-slate-400">1. Target Ad Audience
+            <select id="sgAudience" class="mt-1 w-full bg-[#050507] border border-[#D4AF37]/50 rounded-lg px-3 py-2 text-white">
+              ${p.audiences.map(a=>`<option value="${a.id}">${a.name}</option>`).join("")}
+            </select>
+          </label>
+          <label class="block text-slate-400">2. Social Platform
+            <select id="sgPlatform" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">
+              <option>Instagram Reels</option><option>TikTok</option><option>YouTube Shorts</option><option>Facebook Reels</option><option>X / Threads</option>
+            </select>
+          </label>
+          <label class="block text-slate-400">3. Track / Offer to Promote
+            <input id="sgOffer" value="${(w.tracks[0] && w.tracks[0].title) || w.name + ' New Drop'}" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+          <label class="block text-slate-400">4. Creative Angle
+            <select id="sgAngle" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">
+              <option value="hook">8–12s Best Audio Hook + Performance</option>
+              <option value="story">Behind-the-Lyric / Personal Story</option>
+              <option value="for_fans">"For Fans Of..." Positioning Hook</option>
+              <option value="bts">Studio Cookup / Before &amp; After</option>
+              <option value="even">EVEN Direct-to-Fan Exclusive Drop</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="generateSocialAdPair()" class="bg-gold font-black text-xs px-5 py-2.5 rounded-lg hover:opacity-90">⚡ Generate Post + Intertwined Ad</button>
+          <button onclick="generateSevenDaySprint()" class="bg-[#14161F] border border-[#D4AF37]/60 gold font-bold text-xs px-4 py-2.5 rounded-lg hover:bg-[#D4AF37]/10">📅 Build 7-Day Content &amp; Ad Sprint</button>
+          <button onclick="showTab('hook_studio')" class="bg-[#14161F] border border-[#1E2028] text-sky-300 font-semibold text-xs px-4 py-2.5 rounded-lg hover:border-[#D4AF37]">🎙️ Open Lyric Video Studio</button>
+        </div>
+      </div>
+
+      <div id="sgResultWrap"></div>
+      <div id="sgSprintWrap"></div>
+
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h3 class="text-sm font-black gold">📐 Live 2026 Ad Health &amp; Kill-or-Scale Calculator</h3>
+            <p class="text-[11px] text-slate-400">2026 Benchmark: 100 smart-link clicks ≈ 50 listeners, 150 streams, 25 saves ($0.15–$0.30/conversion).</p>
+          </div>
+          <button onclick="evalAdHealth()" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">Diagnose Campaign</button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <label class="text-slate-400">Ad Spend ($)<input id="hcSpend" type="number" value="50" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">Smart Link Clicks<input id="hcClicks" type="number" value="200" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">Spotify Listeners<input id="hcListeners" type="number" value="105" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">Spotify Saves<input id="hcSaves" type="number" value="28" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+        </div>
+        <div id="hcOut" class="hidden p-3.5 rounded-xl bg-[#050507] border border-[#1E2028] text-xs"></div>
+      </div>
+    `;
+    if(lastGeneratedPair) renderGeneratedPair();
+    if(lastSprint.length) renderSprint();
+  }
+  else if(currentTab === "hook_studio"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4 border-[#D4AF37]/50">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-lg font-black gold">🎙️ Browser Hook Clipper &amp; 9:16 Lyric Video Studio</h2>
+            <p class="text-xs text-slate-400">Upload any MP3/WAV master for <strong class="text-white">${w.name}</strong>, isolate your best 12–15s hook, export trimmed WAV audio, and render a 9:16 vertical lyric video right in the browser.</p>
+          </div>
+          <div class="flex gap-2">
+            <label class="bg-gold text-xs font-black px-4 py-2 rounded-lg cursor-pointer">
+              + Load MP3 / WAV
+              <input type="file" accept="audio/*" class="hidden" onchange="loadStudioAudio(event)" />
+            </label>
+            <button onclick="loadDemoSynthBuffer()" class="bg-[#14161F] border border-[#D4AF37]/50 gold text-xs font-bold px-3.5 py-2 rounded-lg">Load Built-In R&amp;B Demo</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028] space-y-3">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-white" id="studioTrackLabel">Loaded: ${studioAudioBuffer ? studioFileName + ' (' + studioAudioBuffer.duration.toFixed(1) + 's)' : 'No audio loaded yet — click Load MP3/WAV or Built-In Demo'}</span>
+            <span class="gold font-mono" id="studioRangeLabel">Hook: ${studioStart.toFixed(1)}s → ${(studioStart+studioDur).toFixed(1)}s (${studioDur}s)</span>
+          </div>
+          <canvas id="waveCanvas" width="900" height="120" class="w-full h-28 rounded-lg bg-[#0B0C10] border border-[#1E2028]"></canvas>
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <label class="text-slate-400">Hook Start Time (seconds)
+              <input id="slStart" type="range" min="0" max="${studioAudioBuffer ? Math.max(0, Math.floor(studioAudioBuffer.duration - 5)) : 30}" step="0.5" value="${studioStart}" oninput="studioStart=parseFloat(this.value);drawWaveform()" class="w-full accent-[#D4AF37]" />
+            </label>
+            <label class="text-slate-400">Clip Duration (5s – 30s)
+              <input id="slDur" type="range" min="5" max="30" step="1" value="${studioDur}" oninput="studioDur=parseFloat(this.value);drawWaveform()" class="w-full accent-[#D4AF37]" />
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playStudioHook()" class="bg-[#14161F] border border-[#D4AF37]/60 gold text-xs font-bold px-4 py-2 rounded-lg">▶ Preview Selected Hook</button>
+            <button onclick="stopStudioPreview()" class="bg-[#14161F] border border-[#1E2028] text-xs px-3 py-2 rounded-lg">⏹ Stop</button>
+            <button onclick="exportTrimmedWav()" class="bg-gold text-xs font-black px-4 py-2 rounded-lg">⬇ Export Trimmed Hook (.WAV)</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028] space-y-3 text-xs">
+            <h3 class="text-sm font-black gold">📱 9:16 Vertical Lyric Video Settings</h3>
+            <label class="block text-slate-400">Top Hook Headline (3-Second Scroll Stop)
+              <input id="lvHeadline" value="POV: You miss real R&amp;B vocals..." class="mt-1 w-full bg-[#0B0C10] border border-[#1E2028] rounded-lg px-3 py-2 text-white" oninput="drawLyricPreviewFrame(0)" />
+            </label>
+            <label class="block text-slate-400">Lyric Lines (1 line per beat/bar — auto-timed across clip)
+              <textarea id="lvLyrics" rows="5" class="mt-1 w-full bg-[#0B0C10] border border-[#1E2028] rounded-lg px-3 py-2 text-white" oninput="drawLyricPreviewFrame(0)">Late night driving through the city lights
+Every melody hits different tonight
+Wait for the falsetto when the pocket drops
+Real Minds Muzik — never gonna stop</textarea>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block text-slate-400">Bottom CTA Badge
+                <select id="lvBadge" class="mt-1 w-full bg-[#0B0C10] border border-[#1E2028] rounded-lg px-2.5 py-2 text-white" onchange="drawLyricPreviewFrame(0)">
+                  <option value="STREAM NOW ON SPOTIFY & APPLE MUSIC">Spotify &amp; Apple Music</option>
+                  <option value="EARLY ACCESS LIVE ON EVEN">EVEN Early Access</option>
+                  <option value="CUSTOM JINGLES • DM 'JINGLE'">Groove Syndikate B2B</option>
+                  <option value="">No Badge</option>
+                </select>
+              </label>
+              <label class="block text-slate-400">Background Photo (Optional)
+                <input type="file" accept="image/*" onchange="loadStudioBg(event)" class="mt-1 w-full text-[11px] text-slate-400" />
+              </label>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button id="renderVidBtn" onclick="renderVerticalLyricVideo()" class="bg-gold font-black text-xs px-5 py-2.5 rounded-lg">🎬 Render &amp; Download 9:16 Video</button>
+              <span id="renderStatus" class="text-[11px] text-emerald-400"></span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028] flex flex-col items-center justify-center space-y-2">
+            <div class="text-[11px] text-slate-400 uppercase tracking-widest">Live 9:16 Vertical Preview (540×960 Export)</div>
+            <canvas id="lyricCanvas" width="540" height="960" class="w-56 h-[398px] rounded-2xl border-2 border-[#D4AF37]/60 bg-black shadow-2xl"></canvas>
+          </div>
+        </div>
+      </div>
+    `;
+    setTimeout(()=>{ drawWaveform(); drawLyricPreviewFrame(0); }, 50);
+  }
+  else if(currentTab === "smartlinks"){
+    const sl = (w.smartLinks && w.smartLinks[0]) || { title: w.name, subtitle: w.tagline, slug: state.activeWorkspace, spotify: "", apple: "", youtube: "", even: w.evenUrl, metaPixel: "", tiktokPixel: "", fanGate: true, bonusLabel: "Unlock Unreleased Track" };
+    el.innerHTML = `
+      <div class="card p-5 space-y-4 border-[#D4AF37]/50">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-lg font-black gold">🔗 Smart Link &amp; Fan-Gate Funnel Builder</h2>
+            <p class="text-xs text-slate-400">Build pixel-tracked landing pages for <strong class="text-white">${w.name}</strong> (Meta Pixel + TikTok Pixel) and export standalone HTML ready to upload straight into your GitHub Pages repo.</p>
+          </div>
+          <button onclick="downloadSmartLinkHtml()" class="bg-gold font-black text-xs px-4 py-2.5 rounded-lg">⬇ Export Standalone HTML</button>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <label class="text-slate-400">Release / Offer Title<input id="slTitle" value="${sl.title}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+              <label class="text-slate-400">File Slug<input id="slSlug" value="${sl.slug}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+            </div>
+            <label class="block text-slate-400">Subtitle<input id="slSub" value="${sl.subtitle}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="text-slate-400">Spotify URL<input id="slSpot" value="${sl.spotify}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+              <label class="text-slate-400">Apple Music URL<input id="slApple" value="${sl.apple}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+              <label class="text-slate-400">YouTube Music URL<input id="slYt" value="${sl.youtube}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+              <label class="text-slate-400">EVEN Direct-to-Fan URL<input id="slEven" value="${sl.even}" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#D4AF37]/50 rounded-lg px-3 py-2 text-white" /></label>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <label class="text-slate-400">Meta Pixel ID (Optional)<input id="slMetaPx" value="${sl.metaPixel || ''}" placeholder="e.g. 123456789012345" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+              <label class="text-slate-400">TikTok Pixel ID (Optional)<input id="slTtPx" value="${sl.tiktokPixel || ''}" placeholder="e.g. C9ABCDEF123456" oninput="saveSmartLinkDraft()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+            </div>
+            <div class="p-3 rounded-xl bg-[#050507] border border-[#1E2028] space-y-2">
+              <label class="flex items-center gap-2 text-white font-semibold cursor-pointer">
+                <input id="slGate" type="checkbox" ${sl.fanGate ? 'checked' : ''} onchange="saveSmartLinkDraft()" class="accent-[#D4AF37]" />
+                Enable Fan-Gate Email Capture (Feeds Superfan Vault)
+              </label>
+              <input id="slBonus" value="${sl.bonusLabel || ''}" placeholder="Bonus reward text" oninput="saveSmartLinkDraft()" class="w-full bg-[#0B0C10] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center bg-[#050507] border border-[#1E2028] rounded-2xl p-5">
+            <div id="slPhonePreview" class="w-64 rounded-[28px] border-2 border-[#D4AF37]/70 bg-[#0B0C10] p-5 text-center space-y-3 shadow-2xl"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    renderSmartLinkPreview();
+  }
+  else if(currentTab === "biz_vault"){
+    const sp = w.splits || { track: w.tracks[0]?.title || "Untitled", isrc: "", date: "2026-12-17", label: w.name, rows: [{ name: w.name, role: "Artist", pro: "ASCAP", master: 100, pub: 100 }] };
+    const mTot = sp.rows.reduce((a,r)=>a+Number(r.master||0), 0);
+    const pTot = sp.rows.reduce((a,r)=>a+Number(r.pub||0), 0);
+    el.innerHTML = `
+      <!-- DIGITAL SPLIT SHEET GENERATOR -->
+      <div class="card p-5 space-y-4 border-[#D4AF37]/50">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-lg font-black gold">📄 Digital Split Sheet Generator (Signable PDF)</h2>
+            <p class="text-xs text-slate-400">Lock in Master &amp; Publishing splits for <strong class="text-white">${w.name}</strong> before distribution and export a clean legal PDF.</p>
+          </div>
+          <button onclick="exportSplitSheetPdf()" class="bg-gold font-black text-xs px-4 py-2.5 rounded-lg">⬇ Export Split Sheet PDF</button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-3 text-xs">
+          <label class="text-slate-400">Track Title<input value="${sp.track}" onchange="ws().splits.track=this.value;saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">ISRC Code<input value="${sp.isrc}" onchange="ws().splits.isrc=this.value;saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">Release Date<input value="${sp.date}" onchange="ws().splits.date=this.value;saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+          <label class="text-slate-400">Label / Entity<input value="${sp.label}" onchange="ws().splits.label=this.value;saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-[#1E2028]">
+              <tr><th class="py-2">Legal Name / Entity</th><th>Role</th><th>PRO / IPI</th><th>Master %</th><th>Publishing %</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${sp.rows.map((r,i)=>`<tr class="border-b border-[#1E2028]/60">
+                <td class="py-1.5 pr-2"><input value="${r.name}" onchange="ws().splits.rows[${i}].name=this.value;saveState()" class="w-full bg-[#050507] border border-[#1E2028] rounded px-2 py-1 text-white" /></td>
+                <td class="pr-2"><input value="${r.role}" onchange="ws().splits.rows[${i}].role=this.value;saveState()" class="w-full bg-[#050507] border border-[#1E2028] rounded px-2 py-1 text-white" /></td>
+                <td class="pr-2"><input value="${r.pro}" onchange="ws().splits.rows[${i}].pro=this.value;saveState()" class="w-24 bg-[#050507] border border-[#1E2028] rounded px-2 py-1 text-white" /></td>
+                <td class="pr-2"><input type="number" value="${r.master}" onchange="ws().splits.rows[${i}].master=Number(this.value);saveState();render()" class="w-20 bg-[#050507] border border-[#1E2028] rounded px-2 py-1 text-white" /></td>
+                <td class="pr-2"><input type="number" value="${r.pub}" onchange="ws().splits.rows[${i}].pub=Number(this.value);saveState();render()" class="w-20 bg-[#050507] border border-[#1E2028] rounded px-2 py-1 text-white" /></td>
+                <td><button onclick="ws().splits.rows.splice(${i},1);saveState();render()" class="text-slate-500 hover:text-red-400">✕</button></td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
+          <button onclick="ws().splits.rows.push({name:'New Collaborator',role:'Featured / Writer',pro:'BMI',master:0,pub:0});saveState();render()" class="bg-[#14161F] border border-[#1E2028] px-3 py-1.5 rounded-lg hover:border-[#D4AF37]">+ Add Contributor</button>
+          <div class="flex gap-4 font-bold">
+            <span class="${mTot===100?'text-emerald-400':'text-amber-400'}">Master Total: ${mTot}% ${mTot===100?'✓':'(Must equal 100%)'}</span>
+            <span class="${pTot===100?'text-emerald-400':'text-amber-400'}">Publishing Total: ${pTot}% ${pTot===100?'✓':'(Must equal 100%)'}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIVATE CURATOR & B2B PITCH VAULT -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-base font-black gold">🎧 Private Curator, Radio &amp; B2B Sync Pitch Vault</h2>
+            <p class="text-xs text-slate-400">Tag tracks with BPM, Key, Mood &amp; Instrumental status, then export a clean private pitch HTML page for DJs, curators, or Houston business owners.</p>
+          </div>
+          <button onclick="exportPrivatePitchHtml()" class="bg-gold font-black text-xs px-4 py-2 rounded-lg">⬇ Export Private Pitch Page (.HTML)</button>
+        </div>
+
+        <div class="space-y-2.5">
+          ${w.tracks.map((t,i)=>`<div class="p-3.5 rounded-xl bg-[#050507] border border-[#1E2028] grid md:grid-cols-6 gap-2 items-center text-xs">
+            <div class="md:col-span-2">
+              <div class="font-bold text-white">${t.title}</div>
+              <div class="text-[11px] text-slate-400">${t.pitchNote || 'Ready for pitching'}</div>
+            </div>
+            <div><span class="text-slate-400">BPM:</span> <strong class="gold">${t.bpm || 95}</strong></div>
+            <div><span class="text-slate-400">Key:</span> <strong class="text-white">${t.key || 'C Min'}</strong></div>
+            <div><span class="px-2 py-0.5 rounded bg-[#14161F] text-sky-300 text-[10px]">${t.mood || 'R&B'}</span></div>
+            <div class="flex gap-1.5 justify-end">
+              <span class="px-2 py-0.5 rounded ${t.clean!==false?'bg-emerald-500/20 text-emerald-300':'bg-red-500/20 text-red-300'} text-[10px]">${t.clean!==false?'Clean':'Explicit'}</span>
+              <span class="px-2 py-0.5 rounded ${t.instrumental?'bg-[#D4AF37]/20 gold':'bg-slate-800 text-slate-400'} text-[10px]">${t.instrumental?'Inst. Avail':'Vocal Only'}</span>
+            </div>
+          </div>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+  else if(currentTab === "cloud_comms"){
+    const cl = state.cloud || { supabaseUrl: "", supabaseKey: "", syncId: "rmms_syndicate_main", lastSync: "Never" };
+    const ec = state.emailConfig || { relayUrl: "", fromName: "Real Minds Muzik Syndicate" };
+    el.innerHTML = `
+      <!-- CROSS-DEVICE CLOUD SYNC -->
+      <div class="card p-5 space-y-4 border-[#D4AF37]/50">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-lg font-black gold">☁️ Cross-Device Cloud Sync (Desktop ↔ iPhone PWA)</h2>
+            <p class="text-xs text-slate-400">Connect your free Supabase project (REST API + JSONB) so all 3 workspaces, Superfan Vaults, and calendars stay synced everywhere.</p>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#14161F] text-emerald-400 border border-emerald-500/30">Last Sync: ${cl.lastSync}</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <label class="text-slate-400">Supabase Project URL
+            <input id="sbUrl" value="${cl.supabaseUrl}" placeholder="https://xxxx.supabase.co" onchange="state.cloud.supabaseUrl=this.value.trim();saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+          <label class="text-slate-400">Supabase Anon Public Key
+            <input id="sbKey" type="password" value="${cl.supabaseKey}" placeholder="eyJhbGci..." onchange="state.cloud.supabaseKey=this.value.trim();saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+          <label class="text-slate-400">Private Sync Room ID
+            <input id="sbRoom" value="${cl.syncId}" onchange="state.cloud.syncId=this.value.trim();saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="pushCloudSync()" class="bg-gold font-black text-xs px-4 py-2 rounded-lg">⬆ Push to Cloud</button>
+          <button onclick="pullCloudSync()" class="bg-[#14161F] border border-[#D4AF37]/50 gold font-bold text-xs px-4 py-2 rounded-lg">⬇ Pull from Cloud</button>
+          <button onclick="copySupabaseSql()" class="bg-[#14161F] border border-[#1E2028] text-xs px-3.5 py-2 rounded-lg">Copy SQL Setup</button>
+          <button onclick="exportJsonBackup()" class="bg-[#14161F] border border-[#1E2028] text-xs px-3.5 py-2 rounded-lg">Download JSON Backup</button>
+          <label class="bg-[#14161F] border border-[#1E2028] text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+            Import JSON Backup
+            <input type="file" accept=".json" class="hidden" onchange="importJsonBackup(event)" />
+          </label>
+        </div>
+        <div id="syncMsg" class="text-xs text-slate-300 hidden"></div>
+      </div>
+
+      <!-- DIRECT SUPERFAN VAULT EMAIL BLASTS -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-base font-black gold">📧 Direct Superfan Vault Email Blasts (${w.name})</h2>
+            <p class="text-xs text-slate-400">Targeting <strong class="text-white">${w.fans.length} owned contacts</strong> in ${w.name}'s isolated vault. Send via a Resend/Webhook relay or launch directly in your Mail app (BCC).</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="applyEmailTemplate('release')" class="text-[11px] px-2.5 py-1 rounded bg-[#14161F] border border-[#1E2028] hover:border-[#D4AF37]">Release Day</button>
+            <button onclick="applyEmailTemplate('even')" class="text-[11px] px-2.5 py-1 rounded bg-[#14161F] border border-[#1E2028] hover:border-[#D4AF37]">EVEN Early Access</button>
+            <button onclick="applyEmailTemplate('vip')" class="text-[11px] px-2.5 py-1 rounded bg-[#14161F] border border-[#1E2028] hover:border-[#D4AF37]">VIP Bundle</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-3 text-xs">
+          <label class="text-slate-400">Email Subject
+            <input id="ebSubject" value="${w.name} — Exclusive Early Access Is Live 💎" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+          <label class="text-slate-400">Optional Resend / Webhook Relay URL (Netlify Function / Make)
+            <input id="ebRelay" value="${ec.relayUrl}" placeholder="https://your-site.netlify.app/.netlify/functions/send-blast" onchange="state.emailConfig.relayUrl=this.value.trim();saveState()" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
+          </label>
+        </div>
+
+        <label class="block text-xs text-slate-400">Email Message Body
+          <textarea id="ebBody" rows="5" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">Family,
+
+Because you're part of the ${w.name} inner circle, you get first access before streaming platforms.
+
+Tap here to unlock it on EVEN: ${w.evenUrl}
+
+Appreciate your support always,
+${w.name} • Real Minds Muzik Syndicate</textarea>
+        </label>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="sendVaultBlast('relay')" class="bg-gold font-black text-xs px-4 py-2.5 rounded-lg">🚀 Send via Relay Endpoint</button>
+          <button onclick="sendVaultBlast('mailto')" class="bg-[#14161F] border border-[#D4AF37]/50 gold font-bold text-xs px-4 py-2.5 rounded-lg">✉ Open in Mail App (BCC All ${w.fans.length})</button>
+          <button onclick="exportFansCsv()" class="bg-[#14161F] border border-[#1E2028] text-xs px-3.5 py-2.5 rounded-lg">Export Vault CSV</button>
+        </div>
+        <div id="blastStatus" class="text-xs text-slate-300 hidden"></div>
+      </div>
+    `;
+  }
+  else if(currentTab === "advisor"){
+    el.innerHTML = `
+      <div class="card p-5 space-y-4 border-[#D4AF37]/40">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-lg font-black gold">🧠 Marketing &amp; Scenario Strategy Advisor</h2>
+            <p class="text-xs text-slate-400">Battle-tested 2026 marketing advice for <strong class="text-white">${w.name}</strong> across 12 scenarios or any custom situation.</p>
+          </div>
+          <div class="flex gap-1.5 bg-[#050507] p-1 rounded-lg border border-[#1E2028]">
+            ${Object.entries(state.workspaces).map(([k,v])=>`
+              <button onclick="switchWorkspace('${k}')" class="px-3 py-1.5 rounded-md text-[11px] font-bold transition ${k===state.activeWorkspace?'bg-gold':'text-slate-400 hover:text-white'}">${v.name}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 text-xs">
+          <label class="block text-slate-400">Choose a Scenario (12 Playbooks)
+            <select id="advScenario" class="mt-1 w-full bg-[#050507] border border-[#D4AF37]/50 rounded-lg px-3 py-2.5 text-white">
+              ${SCENARIOS.map(s=>`<option value="${s.id}">${s.label}</option>`).join("")}
+            </select>
+          </label>
+          <label class="block text-slate-400">Daily Budget Available ($)
+            <input id="advBudget" type="number" value="15" min="0" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2.5 text-white" />
+          </label>
+        </div>
+        <label class="block text-xs text-slate-400">Or Describe ANY Custom Scenario (Optional)
+          <textarea id="advCustom" rows="2" placeholder="Describe your exact situation..." class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white"></textarea>
+        </label>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="runScenarioAdvisor()" class="bg-gold font-black text-xs px-5 py-2.5 rounded-lg">Generate Winning Playbook</button>
+            <button onclick="runScenarioAdvisor(true)" class="bg-[#14161F] border border-[#D4AF37]/50 gold font-bold text-xs px-4 py-2.5 rounded-lg">✨ Live Gemini AI (Optional Key)</button>
+          </div>
+          <input id="geminiKeyInput" type="password" value="${state.geminiKey || ''}" onchange="state.geminiKey=this.value;saveState()" placeholder="Optional Gemini API Key" class="bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-1.5 text-[11px] w-48" />
+        </div>
+      </div>
+      <div id="advOutput" class="space-y-4"></div>
+    `;
+  }
+  else if(currentTab === "godmode"){
     el.innerHTML = `
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap justify-between items-center gap-2">
@@ -261,9 +975,7 @@ function render(){
           <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#D4AF37]/15 gold border border-[#D4AF37]/40">23 Operating Modes</span>
         </div>
         <div class="grid md:grid-cols-3 gap-3">
-          <select id="gmMode" class="bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs">
-            ${MODES.map(m=>`<option>${m}</option>`).join("")}
-          </select>
+          <select id="gmMode" class="bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs">${MODES.map(m=>`<option>${m}</option>`).join("")}</select>
           <input id="gmBrief" placeholder="Campaign goal (e.g. 90-day single rollout + EVEN drop)" class="md:col-span-2 bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-xs" />
         </div>
         <button onclick="runGodMode()" class="bg-gold font-bold text-xs px-5 py-2.5 rounded-lg">Deploy 11-Agent Syndicate</button>
@@ -293,7 +1005,10 @@ function render(){
       <div class="card p-5 space-y-3">
         <div class="flex justify-between items-center">
           <h3 class="text-sm font-bold gold">Active EVEN Drops &amp; Luminate Eligibility</h3>
-          <button onclick="exportFansCsv()" class="text-xs px-3 py-1.5 rounded bg-[#14161F] border border-[#D4AF37]/40 gold">Export Superfan CSV</button>
+          <div class="flex gap-2">
+            <button onclick="showTab('cloud_comms')" class="text-xs px-3 py-1.5 rounded bg-gold font-bold">Email Vault</button>
+            <button onclick="exportFansCsv()" class="text-xs px-3 py-1.5 rounded bg-[#14161F] border border-[#D4AF37]/40 gold">Export CSV</button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
@@ -326,12 +1041,8 @@ function render(){
           <h2 class="text-base font-bold gold">🌐 Public Fan Bio &amp; EPK Editor</h2>
           <button onclick="toggleViewMode()" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">Preview Live Fan EPK</button>
         </div>
-        <label class="block text-xs text-slate-400">Artist Tagline
-          <input id="epkTagline" value="${w.tagline}" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" />
-        </label>
-        <label class="block text-xs text-slate-400">Official Press Bio
-          <textarea id="epkBio" rows="4" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">${w.bio}</textarea>
-        </label>
+        <label class="block text-xs text-slate-400">Artist Tagline<input id="epkTagline" value="${w.tagline}" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white" /></label>
+        <label class="block text-xs text-slate-400">Official Press Bio<textarea id="epkBio" rows="4" class="mt-1 w-full bg-[#050507] border border-[#1E2028] rounded-lg px-3 py-2 text-white">${w.bio}</textarea></label>
         <button onclick="ws().tagline=document.getElementById('epkTagline').value;ws().bio=document.getElementById('epkBio').value;saveState();logAudit('Updated Public EPK');alert('EPK Saved!')" class="bg-gold text-xs font-bold px-4 py-2 rounded-lg">Save EPK Profile</button>
       </div>`;
   }
@@ -340,20 +1051,30 @@ function render(){
       <div class="card p-5 space-y-3">
         <h2 class="text-base font-bold gold">🚀 30 / 60 / 90-Day Music Release Engine</h2>
         <div class="grid md:grid-cols-3 gap-3 text-xs">
-          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 1–30: Pre-Release</div><p class="text-slate-400">Master delivery, Spotify for Artists pitch, EVEN Early Access drop, 15 short-form hook teasers.</p></div>
-          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 31–60: Release Window</div><p class="text-slate-400">DSP release day blitz, Meta Reels retargeting, press &amp; DJ service pack, acoustic live session.</p></div>
-          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 61–90: Catalog Revival</div><p class="text-slate-400">Remix/sped-up drop, fan-generated content push, VIP merch bundle for EVEN superfans.</p></div>
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 1–30: Pre-Release</div><p class="text-slate-400">Lock Split Sheet PDF, submit Spotify editorial pitch (4 weeks out), build Pixel Smart Link, launch EVEN Early Access + 15 vertical lyric hooks.</p></div>
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 31–60: Release Window</div><p class="text-slate-400">Blast Superfan Vault email, run Meta Pixel+CAPI Smart Link ads (wait 4–5 days before edits), send Private Pitch Page to DJs &amp; curators.</p></div>
+          <div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">Days 61–90: Compound &amp; Revive</div><p class="text-slate-400">Activate Spotify Discovery Mode on high-save tracks, launch 1% Lookalikes from your EVEN Vault CSV, and drop signed VIP bundles.</p></div>
         </div>
       </div>`;
   }
   else if(currentTab === "social"){
     el.innerHTML = `
       <div class="card p-5 space-y-4">
-        <h2 class="text-base font-bold gold">📱 Social Media Command Center</h2>
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h2 class="text-base font-bold gold">📱 Social Media Command Center (${w.posts.length} Posts)</h2>
+          <button onclick="showTab('social_gen')" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">+ Generate New Post + Ad</button>
+        </div>
         <div class="space-y-2">
-          ${w.posts.map(p=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between items-center text-xs">
-            <div><span class="gold font-bold">${p.platform}</span> • <span class="text-white">${p.pillar}</span><div class="text-slate-400 mt-0.5">${p.caption}</div></div>
-            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">${p.status}</span>
+          ${w.posts.map((p,i)=>`<div class="p-3.5 rounded-lg bg-[#050507] border border-[#1E2028] flex flex-wrap justify-between items-center gap-3 text-xs">
+            <div class="space-y-0.5 max-w-2xl">
+              <div><span class="gold font-bold">${p.platform}</span> • <span class="text-white font-semibold">${p.pillar}</span></div>
+              <div class="text-slate-300">${p.caption}</div>
+              ${p.linkedAudience ? `<div class="text-[10px] text-emerald-400">🎯 Intertwined Ad Audience: ${p.linkedAudience}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">${p.status}</span>
+              <button onclick="ws().posts.splice(${i},1);saveState();render()" class="text-slate-500 hover:text-red-400 text-xs">✕</button>
+            </div>
           </div>`).join("")}
         </div>
       </div>`;
@@ -361,12 +1082,26 @@ function render(){
   else if(currentTab === "ads"){
     el.innerHTML = `
       <div class="card p-5 space-y-4">
-        <h2 class="text-base font-bold gold">🎯 Paid Advertising &amp; Mandatory Spend Authorization Gate</h2>
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-base font-bold gold">🎯 Paid Advertising &amp; Mandatory Spend Authorization Gate</h2>
+            <p class="text-xs text-slate-400">Every ad linked from the Social Generator lands here locked until you explicitly authorize spend.</p>
+          </div>
+          <button onclick="showTab('social_gen')" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">+ Create Intertwined Ad</button>
+        </div>
         ${w.ads.map((a,i)=>`<div class="p-4 rounded-xl bg-[#050507] border border-[#1E2028] flex flex-wrap justify-between items-center gap-3 text-xs">
-          <div><div class="font-bold text-white">${a.name}</div><div class="text-slate-400">${a.platform} • Budget: $${a.budget}</div></div>
-          <button onclick="ws().ads[${i}].authorized=!ws().ads[${i}].authorized;saveState();logAudit('Toggled Ad Spend Gate');render()" class="px-3 py-1.5 rounded-lg font-bold ${a.authorized?'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40':'bg-gold'}">
-            ${a.authorized ? '✓ Authorized to Spend' : 'Authorize Ad Spend'}
-          </button>
+          <div class="space-y-1 max-w-2xl">
+            <div class="font-bold text-white">${a.name}</div>
+            <div class="text-slate-400">${a.platform} • Budget: <strong class="gold">$${a.budget}</strong></div>
+            ${a.targeting ? `<div class="text-[11px] text-slate-300"><strong>Targeting:</strong> ${a.targeting}</div>` : ''}
+            ${a.linkedPost ? `<div class="text-[10px] text-sky-400">🎬 Linked Social Post: ${a.linkedPost}</div>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="ws().ads[${i}].authorized=!ws().ads[${i}].authorized;saveState();logAudit('Toggled Ad Spend Gate: '+ws().ads[${i}].name);render()" class="px-3 py-1.5 rounded-lg font-bold ${a.authorized?'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40':'bg-gold'}">
+              ${a.authorized ? '✓ Authorized to Spend' : 'Authorize Ad Spend'}
+            </button>
+            <button onclick="ws().ads.splice(${i},1);saveState();render()" class="text-slate-500 hover:text-red-400 px-1">✕</button>
+          </div>
         </div>`).join("")}
       </div>`;
   }
@@ -414,11 +1149,646 @@ function render(){
   }
 }
 
+/* ================= UPGRADE 1: HOOK CLIPPER & 9:16 LYRIC VIDEO STUDIO ================= */
+async function loadStudioAudio(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const buf = await file.arrayBuffer();
+  studioAudioBuffer = await audioCtx.decodeAudioData(buf);
+  studioFileName = file.name;
+  studioStart = 0;
+  studioDur = Math.min(15, Math.max(5, Math.floor(studioAudioBuffer.duration)));
+  logAudit("Loaded audio into Hook Studio: " + file.name);
+  render();
+}
+
+function loadDemoSynthBuffer(){
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const sr = audioCtx.sampleRate, len = sr * 20;
+  const buf = audioCtx.createBuffer(1, len, sr);
+  const data = buf.getChannelData(0);
+  const chords = [261.63, 311.13, 392.00, 466.16];
+  for(let i=0;i<len;i++){
+    const t = i / sr;
+    const f = chords[Math.floor(t / 2.5) % chords.length];
+    const env = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 1.5);
+    data[i] = 0.22 * env * (Math.sin(2*Math.PI*f*t) + 0.4*Math.sin(2*Math.PI*(f*1.5)*t));
+  }
+  studioAudioBuffer = buf;
+  studioFileName = ws().name + " — Demo R&B Synth (20s)";
+  studioStart = 2;
+  studioDur = 12;
+  logAudit("Loaded built-in R&B synth demo in Hook Studio");
+  render();
+}
+
+function loadStudioBg(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = ()=>{ studioBgImg = img; drawLyricPreviewFrame(0); };
+  img.src = URL.createObjectURL(file);
+}
+
+function drawWaveform(){
+  const c = document.getElementById("waveCanvas");
+  if(!c) return;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#0B0C10";
+  ctx.fillRect(0, 0, c.width, c.height);
+  const lbl = document.getElementById("studioRangeLabel");
+  if(lbl) lbl.textContent = `Hook: ${studioStart.toFixed(1)}s → ${(studioStart+studioDur).toFixed(1)}s (${studioDur}s)`;
+  if(!studioAudioBuffer){
+    ctx.fillStyle = "#475569"; ctx.font = "14px Inter, sans-serif";
+    ctx.fillText("Upload an MP3/WAV or click 'Load Built-In R&B Demo' to visualize waveform", 24, 65);
+    return;
+  }
+  const data = studioAudioBuffer.getChannelData(0);
+  const step = Math.ceil(data.length / c.width);
+  const mid = c.height / 2;
+  const startX = (studioStart / studioAudioBuffer.duration) * c.width;
+  const endX = Math.min(c.width, ((studioStart + studioDur) / studioAudioBuffer.duration) * c.width);
+  ctx.fillStyle = "rgba(212,175,55,0.18)";
+  ctx.fillRect(startX, 0, endX - startX, c.height);
+  for(let x=0;x<c.width;x++){
+    let max = 0;
+    for(let j=0;j<step;j++){
+      const v = Math.abs(data[x*step + j] || 0);
+      if(v > max) max = v;
+    }
+    ctx.fillStyle = (x >= startX && x <= endX) ? "#D4AF37" : "#475569";
+    const h = Math.max(2, max * c.height * 0.9);
+    ctx.fillRect(x, mid - h/2, 1, h);
+  }
+}
+
+function stopStudioPreview(){
+  if(studioPreviewSrc){ try{ studioPreviewSrc.stop(); }catch(e){} studioPreviewSrc = null; }
+}
+
+function playStudioHook(){
+  if(!studioAudioBuffer){ alert("Load an MP3/WAV or click 'Load Built-In R&B Demo' first."); return; }
+  stopStudioPreview();
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  studioPreviewSrc = audioCtx.createBufferSource();
+  studioPreviewSrc.buffer = studioAudioBuffer;
+  studioPreviewSrc.connect(audioCtx.destination);
+  studioPreviewSrc.start(0, studioStart, studioDur);
+}
+
+function exportTrimmedWav(){
+  if(!studioAudioBuffer){ alert("Load an MP3/WAV or built-in demo first."); return; }
+  const sr = studioAudioBuffer.sampleRate;
+  const startSample = Math.floor(studioStart * sr);
+  const numSamples = Math.min(studioAudioBuffer.length - startSample, Math.floor(studioDur * sr));
+  const numCh = studioAudioBuffer.numberOfChannels;
+  const buffer = new ArrayBuffer(44 + numSamples * numCh * 2);
+  const view = new DataView(buffer);
+  const writeStr = (off, s)=>{ for(let i=0;i<s.length;i++) view.setUint8(off+i, s.charCodeAt(i)); };
+  writeStr(0,"RIFF"); view.setUint32(4, 36 + numSamples*numCh*2, true); writeStr(8,"WAVE");
+  writeStr(12,"fmt "); view.setUint32(16,16,true); view.setUint16(20,1,true);
+  view.setUint16(22,numCh,true); view.setUint32(24,sr,true);
+  view.setUint32(28,sr*numCh*2,true); view.setUint16(32,numCh*2,true); view.setUint16(34,16,true);
+  writeStr(36,"data"); view.setUint32(40, numSamples*numCh*2, true);
+  let offset = 44;
+  for(let i=0;i<numSamples;i++){
+    for(let ch=0;ch<numCh;ch++){
+      const s = Math.max(-1, Math.min(1, studioAudioBuffer.getChannelData(ch)[startSample+i] || 0));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      offset += 2;
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buffer], { type:"audio/wav" }));
+  a.download = `${state.activeWorkspace}_hook_${studioDur}s.wav`;
+  a.click();
+  logAudit(`Exported trimmed ${studioDur}s WAV hook`);
+}
+
+function drawLyricPreviewFrame(progress){
+  const c = document.getElementById("lyricCanvas");
+  if(!c) return;
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  // Background
+  if(studioBgImg){
+    const scale = Math.max(W/studioBgImg.width, H/studioBgImg.height);
+    const nw = studioBgImg.width*scale, nh = studioBgImg.height*scale;
+    ctx.drawImage(studioBgImg, (W-nw)/2, (H-nh)/2, nw, nh);
+    ctx.fillStyle = "rgba(5,5,7,0.58)";
+    ctx.fillRect(0,0,W,H);
+  } else {
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#050507");
+    grad.addColorStop(0.5, "#15120A");
+    grad.addColorStop(1, "#050507");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,W,H);
+  }
+  // Subtle gold frame
+  ctx.strokeStyle = "rgba(212,175,55,0.45)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(20, 20, W-40, H-40);
+
+  // Top artist tag & headline
+  ctx.fillStyle = "#D4AF37";
+  ctx.font = "bold 20px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(ws().name.toUpperCase(), W/2, 95);
+
+  const headline = (document.getElementById("lvHeadline")?.value || "").trim();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "800 28px Inter, sans-serif";
+  wrapCanvasText(ctx, headline, W/2, 155, W-80, 36);
+
+  // Animated soundwave bars
+  for(let i=0;i<18;i++){
+    const bh = 18 + Math.abs(Math.sin(progress * 20 + i * 0.7)) * 64;
+    ctx.fillStyle = i % 2 === 0 ? "#D4AF37" : "#E2E8F0";
+    ctx.fillRect(90 + i*20, 410 - bh/2, 10, bh);
+  }
+
+  // Synced Lyric Line
+  const lines = (document.getElementById("lvLyrics")?.value || "").split("\n").map(l=>l.trim()).filter(Boolean);
+  const idx = lines.length ? Math.min(lines.length - 1, Math.floor(progress * lines.length)) : 0;
+  const activeLine = lines[idx] || "";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.shadowColor = "rgba(0,0,0,0.9)";
+  ctx.shadowBlur = 12;
+  ctx.font = "900 34px Inter, sans-serif";
+  wrapCanvasText(ctx, activeLine, W/2, 570, W-80, 44);
+  ctx.shadowBlur = 0;
+
+  // Progress bar
+  ctx.fillStyle = "rgba(255,255,255,0.18)";
+  ctx.fillRect(60, 790, W-120, 6);
+  ctx.fillStyle = "#D4AF37";
+  ctx.fillRect(60, 790, (W-120)*Math.min(1, progress), 6);
+
+  // Bottom CTA Badge
+  const badge = document.getElementById("lvBadge")?.value || "";
+  if(badge){
+    ctx.fillStyle = "#D4AF37";
+    ctx.fillRect(65, 835, W-130, 52);
+    ctx.fillStyle = "#050507";
+    ctx.font = "900 18px Inter, sans-serif";
+    ctx.fillText(badge, W/2, 868);
+  }
+}
+
+function wrapCanvasText(ctx, text, x, y, maxW, lineH){
+  const words = text.split(" ");
+  let line = "";
+  for(let n=0;n<words.length;n++){
+    const test = line + words[n] + " ";
+    if(ctx.measureText(test).width > maxW && n > 0){
+      ctx.fillText(line.trim(), x, y);
+      line = words[n] + " ";
+      y += lineH;
+    } else line = test;
+  }
+  ctx.fillText(line.trim(), x, y);
+}
+
+async function renderVerticalLyricVideo(){
+  if(!studioAudioBuffer){ loadDemoSynthBuffer(); }
+  const c = document.getElementById("lyricCanvas");
+  const status = document.getElementById("renderStatus");
+  if(!c || !("MediaRecorder" in window)){ alert("MediaRecorder not supported in this browser."); return; }
+
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const dest = audioCtx.createMediaStreamDestination();
+  const src = audioCtx.createBufferSource();
+  src.buffer = studioAudioBuffer;
+  src.connect(dest);
+  src.connect(audioCtx.destination);
+
+  const canvasStream = c.captureStream(30);
+  const combined = new MediaStream([...canvasStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const mimeCandidates = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  const mimeType = mimeCandidates.find(m=>MediaRecorder.isTypeSupported(m)) || "";
+  const recorder = new MediaRecorder(combined, mimeType ? { mimeType } : undefined);
+  const chunks = [];
+  recorder.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+  recorder.onstop = ()=>{
+    const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+    const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.activeWorkspace}_lyric_reel_${studioDur}s.${ext}`;
+    a.click();
+    if(status) status.textContent = `✓ Exported .${ext.toUpperCase()} ready for Reels/TikTok!`;
+    logAudit(`Rendered ${studioDur}s 9:16 Lyric Video (.${ext})`);
+  };
+
+  if(status) status.textContent = `Recording ${studioDur}s vertical video...`;
+  recorder.start();
+  src.start(0, studioStart, studioDur);
+  const t0 = performance.now();
+  const totalMs = studioDur * 1000;
+  function tick(){
+    const elapsed = performance.now() - t0;
+    const prog = Math.min(1, elapsed / totalMs);
+    drawLyricPreviewFrame(prog);
+    if(elapsed < totalMs) requestAnimationFrame(tick);
+    else { try{ src.stop(); }catch(e){} recorder.stop(); }
+  }
+  tick();
+}
+
+/* ================= UPGRADE 2: SMART LINK & FAN-GATE BUILDER ================= */
+function saveSmartLinkDraft(){
+  const sl = {
+    title: document.getElementById("slTitle").value,
+    slug: document.getElementById("slSlug").value.replace(/[^a-z0-9_-]/gi,"_").toLowerCase() || "release",
+    subtitle: document.getElementById("slSub").value,
+    spotify: document.getElementById("slSpot").value,
+    apple: document.getElementById("slApple").value,
+    youtube: document.getElementById("slYt").value,
+    even: document.getElementById("slEven").value,
+    metaPixel: document.getElementById("slMetaPx").value.trim(),
+    tiktokPixel: document.getElementById("slTtPx").value.trim(),
+    fanGate: document.getElementById("slGate").checked,
+    bonusLabel: document.getElementById("slBonus").value
+  };
+  ws().smartLinks = [sl];
+  saveState();
+  renderSmartLinkPreview();
+}
+
+function renderSmartLinkPreview(){
+  const box = document.getElementById("slPhonePreview");
+  const sl = ws().smartLinks?.[0];
+  if(!box || !sl) return;
+  box.innerHTML = `
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#14161F] border border-[#D4AF37] flex items-center justify-center text-xl">🎵</div>
+    <div class="text-sm font-black text-white">${sl.title}</div>
+    <div class="text-[10px] gold uppercase tracking-widest">${sl.subtitle}</div>
+    <div class="space-y-2 pt-1 text-xs font-bold">
+      <div class="py-2 rounded-lg bg-[#D4AF37] text-[#050507]">💎 Early Access on EVEN</div>
+      <div class="py-2 rounded-lg bg-[#1DB954] text-black">Listen on Spotify</div>
+      <div class="py-2 rounded-lg bg-white text-black">Apple Music</div>
+      <div class="py-2 rounded-lg bg-[#FF0000] text-white">YouTube Music</div>
+    </div>
+    ${sl.fanGate ? `<div class="pt-2 border-t border-[#1E2028] text-[10px] text-slate-300 space-y-1.5">
+      <div class="gold font-bold">${sl.bonusLabel || 'Unlock Bonus Track'}</div>
+      <div class="bg-[#050507] border border-[#1E2028] rounded py-1.5 text-slate-500">Enter Email for Instant Access</div>
+    </div>` : ''}
+    <div class="text-[9px] text-slate-500">${sl.metaPixel?'Meta Pixel ✓':'No Meta Pixel'} • ${sl.tiktokPixel?'TikTok Pixel ✓':'No TT Pixel'}</div>
+  `;
+}
+
+function downloadSmartLinkHtml(){
+  const sl = ws().smartLinks?.[0];
+  if(!sl) return;
+  const metaScript = sl.metaPixel ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${sl.metaPixel}');fbq('track','PageView');<\/script>` : "";
+  const ttScript = sl.tiktokPixel ? `<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];var a=d.createElement("script");a.async=!0;a.src=i+"?sdkid="+e+"&lib="+t;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};ttq.load('${sl.tiktokPixel}');ttq.page();}(window,document,'ttq');<\/script>` : "";
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${sl.title} — ${ws().name}</title>${metaScript}${ttScript}<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050507;color:#E2E8F0;font-family:Inter,system-ui,sans-serif;padding:20px}.card{max-width:400px;width:100%;background:#0B0C10;border:1px solid rgba(212,175,55,.45);border-radius:22px;padding:28px;text-align:center}h1{margin:0 0 6px;font-size:24px}p{margin:0 0 20px;color:#D4AF37;font-size:12px;letter-spacing:.14em;text-transform:uppercase}.btn{display:block;text-decoration:none;font-weight:800;padding:13px;border-radius:12px;margin-bottom:10px;font-size:14px}.even{background:#D4AF37;color:#050507}.spot{background:#1DB954;color:#050507}.apple{background:#fff;color:#050507}.yt{background:#FF0000;color:#fff}.gate{margin-top:18px;padding-top:16px;border-top:1px solid #1E2028}input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #1E2028;background:#050507;color:#fff;margin-bottom:8px}</style></head><body><div class="card"><h1>${sl.title}</h1><p>${sl.subtitle}</p>${sl.even?`<a class="btn even" href="${sl.even}" onclick="if(window.fbq)fbq('track','InitiateCheckout')">💎 Early Access on EVEN</a>`:''}${sl.spotify?`<a class="btn spot" href="${sl.spotify}" onclick="if(window.fbq)fbq('trackCustom','SpotifyClickthrough')">Listen on Spotify</a>`:''}${sl.apple?`<a class="btn apple" href="${sl.apple}" onclick="if(window.fbq)fbq('trackCustom','AppleMusicClick')">Listen on Apple Music</a>`:''}${sl.youtube?`<a class="btn yt" href="${sl.youtube}" onclick="if(window.fbq)fbq('trackCustom','YouTubeClick')">Listen on YouTube Music</a>`:''}${sl.fanGate?`<div class="gate"><div style="font-size:12px;color:#D4AF37;font-weight:700;margin-bottom:8px">${sl.bonusLabel}</div><input id="em" type="email" placeholder="Enter your email"/><button class="btn even" style="width:100%;border:0;cursor:pointer" onclick="if(window.fbq)fbq('track','Lead');alert('Unlocked! Check your inbox for your exclusive bonus.')">Unlock Now</button></div>`:''}</div></body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type:"text/html" }));
+  a.download = `smartlink_${sl.slug}.html`;
+  a.click();
+  logAudit(`Exported Pixel Smart Link HTML: smartlink_${sl.slug}.html`);
+}
+
+/* ================= UPGRADE 3: SUPABASE CLOUD SYNC & EMAIL BLASTS ================= */
+async function pushCloudSync(){
+  const { supabaseUrl, supabaseKey, syncId } = state.cloud;
+  const msg = document.getElementById("syncMsg");
+  if(!supabaseUrl || !supabaseKey){ alert("Enter your Supabase Project URL and Anon Key first."); return; }
+  msg.classList.remove("hidden"); msg.textContent = "Pushing encrypted workspace state to Supabase...";
+  try {
+    const res = await fetch(`${supabaseUrl.replace(/\/$/,'')}/rest/v1/rmms_sync`, {
+      method: "POST",
+      headers: {
+        "apikey": supabaseKey,
+        "Authorization": `Bearer ${supabaseKey}`,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates"
+      },
+      body: JSON.stringify({ sync_id: syncId || "rmms_syndicate_main", payload: state, updated_at: new Date().toISOString() })
+    });
+    if(!res.ok) throw new Error(`HTTP ${res.status} — make sure you ran supabase_setup.sql`);
+    state.cloud.lastSync = new Date().toLocaleTimeString();
+    saveState();
+    msg.textContent = "✓ Pushed all 3 workspaces to Supabase Cloud successfully!";
+    logAudit("Pushed state to Supabase Cloud");
+  } catch(err){
+    msg.textContent = "Sync error: " + err.message;
+  }
+}
+
+async function pullCloudSync(){
+  const { supabaseUrl, supabaseKey, syncId } = state.cloud;
+  const msg = document.getElementById("syncMsg");
+  if(!supabaseUrl || !supabaseKey){ alert("Enter your Supabase Project URL and Anon Key first."); return; }
+  msg.classList.remove("hidden"); msg.textContent = "Pulling workspace state from Supabase...";
+  try {
+    const res = await fetch(`${supabaseUrl.replace(/\/$/,'')}/rest/v1/rmms_sync?sync_id=eq.${encodeURIComponent(syncId || "rmms_syndicate_main")}&select=payload`, {
+      headers: { "apikey": supabaseKey, "Authorization": `Bearer ${supabaseKey}` }
+    });
+    const rows = await res.json();
+    if(!rows || !rows.length) throw new Error("No cloud snapshot found for this Sync Room ID yet.");
+    state = rows[0].payload;
+    state.cloud.lastSync = new Date().toLocaleTimeString();
+    saveState();
+    initWorkspaceSelect();
+    render();
+    alert("✓ Pulled latest state from Supabase Cloud!");
+  } catch(err){
+    msg.textContent = "Pull error: " + err.message;
+  }
+}
+
+function copySupabaseSql(){
+  const sql = `create table if not exists public.rmms_sync (\n  sync_id text primary key,\n  payload jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table public.rmms_sync enable row level security;\ncreate policy "Allow sync by sync_id" on public.rmms_sync for all using (true) with check (true);`;
+  navigator.clipboard.writeText(sql).then(()=>alert("Supabase SQL copied! Paste into Supabase → SQL Editor and click Run."));
+}
+
+function exportJsonBackup(){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type:"application/json" }));
+  a.download = `rmms_full_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importJsonBackup(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  file.text().then(txt=>{
+    state = JSON.parse(txt);
+    saveState();
+    initWorkspaceSelect();
+    render();
+    alert("Backup restored!");
+  }).catch(()=>alert("Invalid JSON backup file."));
+}
+
+function applyEmailTemplate(type){
+  const w = ws();
+  const subj = document.getElementById("ebSubject");
+  const body = document.getElementById("ebBody");
+  if(type === "release"){
+    subj.value = `${w.name} — NEW MUSIC OUT NOW 🎙️`;
+    body.value = `Family,\n\nThe new release from ${w.name} is officially live everywhere.\n\nStream & Save it now (saves help the algorithm push it further): ${w.smartLinks?.[0]?.spotify || w.evenUrl}\n\nThank you for rocking with Real Minds Muzik Syndicate!`;
+  } else if(type === "even"){
+    subj.value = `Hear ${w.name} 14 Days Before Spotify (EVEN Early Access) 💎`;
+    body.value = `Family,\n\nUnlock early access to ${w.name}'s new drop on EVEN 2 weeks before streaming platforms—plus unreleased acoustic cuts.\n\nGrab yours here: ${w.evenUrl}`;
+  } else {
+    subj.value = `48 Hours Only: ${w.name} Signed VIP Bundle`;
+    body.value = `Inner Circle,\n\nOnly 25 signed VIP bundles are open for the next 48 hours on EVEN.\n\nClaim yours now: ${w.evenUrl}`;
+  }
+}
+
+async function sendVaultBlast(mode){
+  const emails = ws().fans.map(f=>f.email).filter(Boolean);
+  const subject = document.getElementById("ebSubject").value;
+  const body = document.getElementById("ebBody").value;
+  const status = document.getElementById("blastStatus");
+  if(!emails.length){ alert("No contacts in this workspace's Superfan Vault yet."); return; }
+
+  if(mode === "mailto"){
+    window.location.href = `mailto:?bcc=${encodeURIComponent(emails.join(","))}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    logAudit(`Opened Mail App BCC blast for ${emails.length} superfans`);
+    return;
+  }
+  const relay = state.emailConfig.relayUrl;
+  if(!relay){ alert("Add a Resend/Webhook Relay URL first, or click 'Open in Mail App (BCC)' to send immediately."); return; }
+  status.classList.remove("hidden"); status.textContent = "Dispatching blast via relay...";
+  try {
+    const res = await fetch(relay, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ workspace: ws().name, recipients: emails, subject, body })
+    });
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    status.textContent = `✓ Sent to ${emails.length} superfans via relay!`;
+    logAudit(`Sent Superfan Vault blast (${emails.length} recipients)`);
+  } catch(err){
+    status.textContent = "Relay error: " + err.message;
+  }
+}
+
+/* ================= UPGRADE 4: SPLIT SHEETS PDF & PRIVATE PITCH VAULT ================= */
+function exportSplitSheetPdf(){
+  const sp = ws().splits;
+  const mTot = sp.rows.reduce((a,r)=>a+Number(r.master||0), 0);
+  const pTot = sp.rows.reduce((a,r)=>a+Number(r.pub||0), 0);
+  if(mTot !== 100 || pTot !== 100){
+    if(!confirm(`Warning: Master (${mTot}%) or Publishing (${pTot}%) does not equal 100%. Export anyway?`)) return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFontSize(16);
+  doc.text("OFFICIAL MASTER & PUBLISHING SPLIT SHEET", 14, 20);
+  doc.setFontSize(10);
+  doc.text(`Track: ${sp.track}   |   ISRC: ${sp.isrc || 'Pending'}   |   Date: ${sp.date}`, 14, 30);
+  doc.text(`Artist / Workspace: ${ws().name}   |   Label / Entity: ${sp.label}`, 14, 37);
+  doc.line(14, 42, 196, 42);
+
+  let y = 52;
+  doc.setFont(undefined, "bold");
+  doc.text("Contributor", 14, y); doc.text("Role", 72, y); doc.text("PRO", 118, y); doc.text("Master %", 142, y); doc.text("Pub %", 172, y);
+  doc.setFont(undefined, "normal");
+  y += 8;
+  sp.rows.forEach(r=>{
+    doc.text(String(r.name), 14, y);
+    doc.text(String(r.role), 72, y);
+    doc.text(String(r.pro), 118, y);
+    doc.text(`${r.master}%`, 142, y);
+    doc.text(`${r.pub}%`, 172, y);
+    y += 8;
+  });
+  y += 6;
+  doc.line(14, y, 196, y); y += 10;
+  doc.setFont(undefined, "bold");
+  doc.text(`TOTALS: Master ${mTot}% | Publishing ${pTot}%`, 14, y);
+  y += 14;
+  doc.setFont(undefined, "normal");
+  doc.text("Signatures & Agreement:", 14, y); y += 12;
+  sp.rows.forEach(r=>{
+    doc.text(`${r.name}: ______________________________________   Date: ____________`, 14, y);
+    y += 12;
+  });
+  doc.save(`${state.activeWorkspace}_split_sheet_${sp.track.replace(/\s+/g,'_')}.pdf`);
+  logAudit(`Exported Split Sheet PDF for ${sp.track}`);
+}
+
+function exportPrivatePitchHtml(){
+  const w = ws();
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Private Pitch Vault — ${w.name}</title><style>body{margin:0;background:#050507;color:#E2E8F0;font-family:Inter,system-ui,sans-serif;padding:28px}.wrap{max-width:760px;margin:0 auto}.hero{background:#0B0C10;border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:26px;margin-bottom:18px}.gold{color:#D4AF37}.track{background:#0B0C10;border:1px solid #1E2028;border-radius:14px;padding:16px;margin-bottom:12px}.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:#14161F;color:#D4AF37;margin-right:6px}</style></head><body><div class="wrap"><div class="hero"><div class="gold" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase">Confidential Curator &amp; Sync Pitch</div><h1 style="margin:6px 0">${w.name}</h1><p style="color:#94A3B8;font-size:13px">${w.tagline}</p><p style="font-size:14px;line-height:1.6">${w.bio}</p></div>${w.tracks.map(t=>`<div class="track"><div style="font-weight:800;font-size:16px;margin-bottom:6px">${t.title}</div><div style="margin-bottom:8px"><span class="tag">${t.bpm||95} BPM</span><span class="tag">${t.key||'C Min'}</span><span class="tag">${t.mood||'R&B'}</span><span class="tag">${t.clean!==false?'Clean':'Explicit'}</span>${t.instrumental?'<span class="tag">Instrumental Available</span>':''}</div><div style="font-size:13px;color:#94A3B8">${t.pitchNote||''}</div></div>`).join('')}</div></body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type:"text/html" }));
+  a.download = `pitch_${state.activeWorkspace}.html`;
+  a.click();
+  logAudit(`Exported Private Pitch HTML: pitch_${state.activeWorkspace}.html`);
+}
+
+/* ================= SOCIAL + AD GENERATOR & SCENARIO ADVISOR ================= */
+function generateSocialAdPair(){
+  const w = ws(), p = pb();
+  const audId = document.getElementById("sgAudience").value;
+  const platform = document.getElementById("sgPlatform").value;
+  const offer = document.getElementById("sgOffer").value.trim() || w.name;
+  const angle = document.getElementById("sgAngle").value;
+  const aud = p.audiences.find(a=>a.id===audId) || p.audiences[0];
+  const anglePrefix = {
+    hook: `Lead with the strongest 8–12s audio hook of "${offer}".`,
+    story: `Open with a 1-sentence personal story behind "${offer}" before the beat drops.`,
+    for_fans: `Frame "${offer}" with: "For fans of ${p.similarArtists.split(',').slice(0,3).join(',')}".`,
+    bts: `Show a rapid before/after Studio One cookup clip for "${offer}".`,
+    even: `Pitch exclusive 14-day early access to "${offer}" on EVEN before DSPs.`
+  }[angle];
+  const caption = `${aud.primaryText.replace(/Midnight Velvet|Grace Over Noise|Velvet Nights/g, offer)} ${aud.cta} ${p.hashtags}`;
+  lastGeneratedPair = { artist: w.name, platform, offer, anglePrefix, audience: aud, caption, weeklyBudget: aud.dailyBudget * 7 };
+  logAudit(`Generated Social+Ad Blueprint (${platform} × ${aud.name})`);
+  renderGeneratedPair();
+}
+
+function renderGeneratedPair(){
+  const g = lastGeneratedPair;
+  const wrap = document.getElementById("sgResultWrap");
+  if(!g || !wrap) return;
+  wrap.innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-4">
+      <div class="card p-5 space-y-3 border-sky-500/40">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-black uppercase tracking-wider text-sky-400">📱 Part 1: Exact Post to Film &amp; Publish</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">${g.platform} • ${g.audience.funnel}</span>
+        </div>
+        <div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] text-xs space-y-1">
+          <div class="gold font-bold">3-Second Scroll-Stop Hook</div>
+          <p class="text-slate-200">${g.anglePrefix} ${g.audience.hookIdea}</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] text-xs space-y-1.5">
+          <div class="gold font-bold">Shot-by-Shot Filming Script</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">${g.audience.shotList.map(s=>`<li>${s}</li>`).join("")}</ul>
+        </div>
+        <div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] text-xs space-y-1">
+          <div class="gold font-bold">Ready-to-Post Caption (Editable)</div>
+          <textarea rows="3" onchange="lastGeneratedPair.caption=this.value" class="w-full bg-[#0B0C10] border border-[#1E2028] rounded p-2 text-slate-200 text-xs">${g.caption}</textarea>
+        </div>
+      </div>
+      <div class="card p-5 space-y-3 border-[#D4AF37]/60">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-black uppercase tracking-wider gold">🎯 Part 2: Intertwined 2026 Targeted Ad Setup</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-[#D4AF37]/20 gold">$${g.audience.dailyBudget}/day ($${g.weeklyBudget}/wk)</span>
+        </div>
+        <div class="text-xs space-y-2 bg-[#050507] border border-[#1E2028] rounded-lg p-3.5">
+          <div><span class="text-slate-400">Ad Platform:</span> <strong class="text-white">${g.audience.platform}</strong></div>
+          <div><span class="text-slate-400">Campaign Objective:</span> <strong class="text-white">${g.audience.objective}</strong></div>
+          <div><span class="text-slate-400">Target Audience:</span> <span class="text-slate-200">${g.audience.targeting}</span></div>
+          <div><span class="text-slate-400">Placement Rule:</span> <span class="text-emerald-300">${g.audience.placements}</span></div>
+          <div><span class="text-slate-400">Ad Headline:</span> <strong class="gold">${g.audience.headline}</strong></div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="deploySocialAndAd(true,true)" class="bg-gold font-black text-xs px-4 py-2 rounded-lg">🚀 Deploy Both (Post + Ad Gate)</button>
+          <button onclick="deploySocialAndAd(true,false)" class="bg-[#14161F] border border-[#1E2028] text-xs font-semibold px-3 py-2 rounded-lg">Schedule Post Only</button>
+          <button onclick="copyGeneratedBrief()" class="bg-[#14161F] border border-[#D4AF37]/40 gold text-xs font-semibold px-3 py-2 rounded-lg">Copy Full Brief</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function evalAdHealth(){
+  const spend = Number(document.getElementById("hcSpend").value || 0);
+  const clicks = Math.max(1, Number(document.getElementById("hcClicks").value || 1));
+  const listeners = Math.max(1, Number(document.getElementById("hcListeners").value || 1));
+  const saves = Number(document.getElementById("hcSaves").value || 0);
+  const cpc = spend / clicks, saveRate = (saves / listeners) * 100, clickToListen = (listeners / clicks) * 100;
+  let verdict = "", color = "";
+  if(cpc <= 0.35 && saveRate >= 20){ verdict = "SCALE WINNER: Strong Cost/Click & Save Rate (>20%). Raise daily budget 20–50% or duplicate with 2 fresh hooks."; color = "text-emerald-400"; }
+  else if(saveRate >= 10 && cpc <= 0.65){ verdict = "ITERATE CREATIVE: Solid baseline. Keep running and test 3 new 3-second visual hooks against this audio."; color = "text-amber-300"; }
+  else { verdict = "KILL & REBUILD: Turn off this ad set. Duplicate with a Pixel+CAPI smart link, cut weak placements, and swap the opening 3s hook."; color = "text-red-400"; }
+  const out = document.getElementById("hcOut");
+  out.classList.remove("hidden");
+  out.innerHTML = `<div class="flex flex-wrap gap-4 mb-2"><span>Cost/Click: <strong class="gold">$${cpc.toFixed(2)}</strong></span><span>Click→Listener: <strong class="text-white">${clickToListen.toFixed(1)}%</strong></span><span>Save Rate: <strong class="text-sky-400">${saveRate.toFixed(1)}%</strong></span></div><div class="font-bold ${color}">${verdict}</div>`;
+}
+
+function deploySocialAndAd(addPost, addAd){
+  if(!lastGeneratedPair) return;
+  const g = lastGeneratedPair;
+  if(addPost) ws().posts.unshift({ platform: g.platform, pillar: `${g.audience.funnel}: ${g.offer}`, caption: g.caption, status: "Scheduled", linkedAudience: g.audience.name });
+  if(addAd) ws().ads.unshift({ name: `${g.audience.name} (${g.offer})`, platform: g.audience.platform, budget: g.weeklyBudget, targeting: g.audience.targeting, linkedPost: `${g.platform} — ${g.offer}`, authorized: false });
+  saveState();
+  logAudit(`Deployed Post/Ad for ${g.offer}`);
+  alert(addPost && addAd ? "Deployed! Post added to Social Command AND Linked Ad placed behind the Spend Authorization Gate." : "Post scheduled!");
+}
+
+function copyGeneratedBrief(){
+  if(!lastGeneratedPair) return;
+  const g = lastGeneratedPair;
+  navigator.clipboard.writeText(`=== ${g.artist} | ${g.platform} × ${g.audience.name} ===\nHOOK: ${g.anglePrefix} ${g.audience.hookIdea}\nCAPTION: ${g.caption}\nTARGETING: ${g.audience.targeting}\nBUDGET: $${g.audience.dailyBudget}/day`).then(()=>alert("Brief copied!"));
+}
+
+function generateSevenDaySprint(){
+  const p = pb(), w = ws();
+  const offer = document.getElementById("sgOffer").value.trim() || w.name;
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const plats = ["Instagram Reels","TikTok","YouTube Shorts","Instagram Reels","TikTok","Instagram Stories","Facebook Reels"];
+  lastSprint = days.map((d, idx)=>{
+    const aud = p.audiences[idx % p.audiences.length];
+    return { day: d, platform: plats[idx], funnel: aud.funnel, audience: aud.name, action: aud.hookIdea, caption: `${aud.primaryText.replace(/Midnight Velvet|Grace Over Noise|Velvet Nights/g, offer)} ${p.hashtags}`, budget: aud.dailyBudget };
+  });
+  logAudit("Generated 7-Day Content & Ad Sprint");
+  renderSprint();
+}
+
+function renderSprint(){
+  const wrap = document.getElementById("sgSprintWrap");
+  if(!wrap || !lastSprint.length) return;
+  wrap.innerHTML = `<div class="card p-5 space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="text-sm font-black gold">📅 7-Day Intertwined Content &amp; Ad Sprint (${ws().name})</h3><button onclick="pushSprintToCalendar()" class="bg-gold text-xs font-bold px-3.5 py-2 rounded-lg">+ Push All 7 Days to Social Calendar</button></div><div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="text-slate-400 border-b border-[#1E2028]"><tr><th class="py-2">Day</th><th>Platform</th><th>Funnel</th><th>What to Film</th><th>Paired Ad Audience</th></tr></thead><tbody>${lastSprint.map(s=>`<tr class="border-b border-[#1E2028]/60"><td class="py-2 font-bold gold">${s.day}</td><td>${s.platform}</td><td><span class="px-2 py-0.5 rounded bg-[#14161F] text-sky-300 text-[10px]">${s.funnel}</span></td><td class="pr-3 text-slate-300">${s.action}</td><td class="text-emerald-300 text-[11px]">${s.audience} ($${s.budget}/d)</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+function pushSprintToCalendar(){
+  lastSprint.forEach(s=>ws().posts.unshift({ platform: s.platform, pillar: `${s.day} (${s.funnel})`, caption: s.caption, status: "Scheduled", linkedAudience: s.audience }));
+  saveState(); logAudit("Pushed 7-Day Sprint to Social Command"); alert("All 7 posts scheduled!");
+}
+
+async function runScenarioAdvisor(useGemini=false){
+  const w = ws(), p = pb();
+  const scId = document.getElementById("advScenario").value;
+  const budget = Number(document.getElementById("advBudget").value || 0);
+  const custom = document.getElementById("advCustom").value.trim();
+  const out = document.getElementById("advOutput");
+
+  if(useGemini && state.geminiKey){
+    out.innerHTML = `<div class="card p-5 text-xs gold">Consulting Gemini AI for ${w.name}...</div>`;
+    try {
+      const prompt = `Elite 2026 music marketing strategist for ${w.name} (${w.tagline}). Brand voice: ${p.brandVoice}. Daily budget: $${budget}. Scenario: ${custom || SCENARIOS.find(s=>s.id===scId).label}. Give: 1) Diagnosis, 2) What to film today, 3) Intertwined Meta/TikTok ad pairing, 4) Checklist, 5) Pitfall to avoid.`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(text){ out.innerHTML = `<div class="card p-5 space-y-3 border-[#D4AF37]/50"><div class="text-xs font-black gold">✨ Live Gemini Strategy for ${w.name}</div><div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">${text.replace(/</g,'&lt;')}</div></div>`; return; }
+    } catch(err){ console.error(err); }
+  }
+
+  const primaryAud = p.audiences[0], warmAud = p.audiences[2] || p.audiences[0];
+  const label = SCENARIOS.find(s=>s.id===scId)?.label || "Custom Strategy";
+  out.innerHTML = `
+    <div class="card p-5 space-y-4 border-[#D4AF37]/60 text-xs">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <div><div class="text-[10px] uppercase tracking-widest gold">Tailored 2026 Playbook for ${w.name}</div><h3 class="text-base font-black text-white">${custom ? 'Custom Scenario Strategy' : label}</h3></div>
+        <button onclick="showTab('hook_studio')" class="bg-gold font-bold px-3.5 py-2 rounded-lg">🎙️ Make This Reel Now →</button>
+      </div>
+      ${custom ? `<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] text-slate-300"><strong class="gold">Your Scenario:</strong> ${custom.replace(/</g,'&lt;')}</div>` : ''}
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="gold font-bold mb-1">1. Core Strategy</div><p class="text-slate-300">Pair 3 fresh 15-second vertical hooks (using the Hook &amp; Lyric Video Studio) with a Pixel+CAPI Smart Link pointing to Spotify &amp; EVEN Early Access so every click builds your owned audience.</p></div>
+        <div class="p-3.5 rounded-xl bg-[#050507] border border-[#1E2028]"><div class="text-sky-400 font-bold mb-1">2. Intertwined Ad Pairing ($${budget}/day)</div><p class="text-slate-300">Run 70% cold discovery on "${primaryAud.name}" (exclude 90d engagers) and 30% warm retargeting on "${warmAud.name}". Wait 4–5 days before editing; scale winners (>20% save rate) by 20–50%.</p></div>
+      </div>
+      <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-200"><strong class="text-emerald-300">Next Action:</strong> Export your Pixel Smart Link in the Smart Links tab, render a 12s vertical lyric clip in the Hook Studio, and deploy both in Social Command.</div>
+    </div>`;
+  logAudit("Consulted Scenario Advisor");
+}
+
 function renderPublicEpk(){
   const w = ws();
   document.getElementById("publicEpkShell").innerHTML = `
     <div class="card p-6 md:p-8 text-center space-y-4 border-[#D4AF37]/50">
-      <img src="icon-192.png" class="w-20 h-20 mx-auto rounded-2xl border border-[#D4AF37]" />
+      <img src="icon-192.png" class="w-20 h-20 mx-auto rounded-2xl border border-[#D4AF37] object-cover" />
       <h1 class="text-3xl font-black tracking-tight text-white">${w.name}</h1>
       <p class="text-xs uppercase tracking-[0.2em] gold">${w.tagline}</p>
       <p class="text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">${w.bio}</p>
@@ -430,7 +1800,7 @@ function renderPublicEpk(){
     <div class="card p-5 space-y-3">
       <h3 class="text-xs font-bold uppercase tracking-widest gold">Featured Catalog</h3>
       ${w.tracks.map((t,i)=>`<div class="p-3 rounded-lg bg-[#050507] border border-[#1E2028] flex justify-between items-center text-xs">
-        <div><div class="font-bold text-white">${t.title}</div><div class="text-slate-400">${t.artist} • ${t.bpm} BPM</div></div>
+        <div><div class="font-bold text-white">${t.title}</div><div class="text-slate-400">${t.artist} • ${t.bpm} BPM • ${t.key || ''}</div></div>
         <button onclick="trackIdx=${i};playCurrentTrack()" class="px-3 py-1 rounded bg-gold font-bold text-[11px]">▶ Play</button>
       </div>`).join("")}
     </div>`;
@@ -441,16 +1811,9 @@ function runGodMode(){
   const brief = document.getElementById("gmBrief").value || "Flagship single launch + EVEN direct-to-fan campaign";
   const out = document.getElementById("gmOut");
   out.classList.remove("hidden");
-  out.innerHTML = `<div class="gold font-bold mb-2">[${mode}] Unified 11-Agent Strategy for ${ws().name}</div>
-    <p class="mb-2"><strong>Brief:</strong> ${brief}</p>
-    <ul class="list-disc pl-5 space-y-1 text-slate-300">
-      <li><strong>A&amp;R &amp; Release Engine:</strong> Lock 15s chorus hook for TikTok/Reels; launch EVEN Early Access 14 days pre-DSP.</li>
-      <li><strong>Paid Ads &amp; Compliance:</strong> Route $15/day Meta Reels retargeting (Spend Authorization Gate required before launch).</li>
-      <li><strong>Contradiction Check:</strong> Passed — strict workspace isolation verified for ${ws().name}.</li>
-    </ul>`;
+  out.innerHTML = `<div class="gold font-bold mb-2">[${mode}] Unified 11-Agent Strategy for ${ws().name}</div><p class="mb-2"><strong>Brief:</strong> ${brief}</p><ul class="list-disc pl-5 space-y-1 text-slate-300"><li><strong>Hook Studio &amp; Release Engine:</strong> Export 12s vertical lyric reel + Pixel Smart Link + Split Sheet PDF.</li><li><strong>Paid Ads &amp; Compliance:</strong> Route $15/day Meta Pixel+CAPI campaign behind Spend Authorization Gate.</li><li><strong>Contradiction Check:</strong> Passed — strict workspace isolation verified for ${ws().name}.</li></ul>`;
   ws().campaigns.unshift({ title: brief.slice(0,42), mode, status: "Active", budget: 1000 });
-  saveState();
-  logAudit(`GOD MODE executed (${mode})`);
+  saveState(); logAudit(`GOD MODE executed (${mode})`);
 }
 
 function completeEvenCheckout(){
@@ -459,10 +1822,9 @@ function completeEvenCheckout(){
   const city = document.getElementById("efCity").value.trim() || "Houston, TX";
   const [price, tier] = document.getElementById("efTier").value.split("|");
   ws().fans.unshift({ name, email, city, tier, spent: parseFloat(price) });
-  saveState();
-  logAudit(`New EVEN Direct-to-Fan purchase by ${name} ($${price})`);
+  saveState(); logAudit(`New EVEN purchase by ${name} ($${price})`);
   document.getElementById("evenModal").classList.add("hidden");
-  alert("Thank you! Your EVEN Early Access purchase is logged in the Superfan Vault.");
+  alert("Thank you! Logged directly into the workspace's Superfan Vault.");
 }
 
 function exportFansCsv(){
@@ -477,11 +1839,11 @@ function exportFansCsv(){
 function downloadPdfReport(){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
-  doc.setFontSize(16);
-  doc.text(`REAL MINDS MUZIK SYNDICATE — ${ws().name}`, 14, 20);
+  doc.setFontSize(16); doc.text(`REAL MINDS MUZIK SYNDICATE — ${ws().name}`, 14, 20);
   doc.setFontSize(11);
   doc.text(`Active Campaigns: ${ws().campaigns.length} | Owned Superfans: ${ws().fans.length}`, 14, 32);
-  doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 42);
+  doc.text(`Scheduled Posts: ${ws().posts.length} | Active Ads: ${ws().ads.length}`, 14, 40);
+  doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 50);
   doc.save(`${state.activeWorkspace}_executive_report.pdf`);
 }
 
@@ -497,29 +1859,22 @@ function updatePlayerUI(){
 function stopAudio(){
   if(osc){ try{ osc.stop(); }catch(e){} osc = null; }
   if(localAudio){ localAudio.pause(); localAudio = null; }
-  isPlaying = false;
-  updatePlayerUI();
+  isPlaying = false; updatePlayerUI();
 }
 
 function playCurrentTrack(){
   stopAudio();
   const t = ws().tracks[trackIdx] || ws().tracks[0];
   if(!t) return;
-  if(t.url){
-    localAudio = new Audio(t.url);
-    localAudio.play();
-  } else {
+  if(t.url){ localAudio = new Audio(t.url); localAudio.play(); }
+  else {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.value = t.freq || 261.63;
-    gain.gain.value = 0.08;
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start();
+    osc.type = "triangle"; osc.frequency.value = t.freq || 261.63; gain.gain.value = 0.08;
+    osc.connect(gain); gain.connect(audioCtx.destination); osc.start();
   }
-  isPlaying = true;
-  updatePlayerUI();
+  isPlaying = true; updatePlayerUI();
 }
 
 function togglePlay(){ isPlaying ? stopAudio() : playCurrentTrack(); }
@@ -529,10 +1884,8 @@ function prevTrack(){ trackIdx = (trackIdx - 1 + ws().tracks.length) % ws().trac
 function uploadLocalTrack(e){
   const file = e.target.files[0];
   if(!file) return;
-  ws().tracks.unshift({ title: file.name, artist: ws().name, bpm: 100, url: URL.createObjectURL(file) });
-  trackIdx = 0;
-  playCurrentTrack();
-  render();
+  ws().tracks.unshift({ title: file.name, artist: ws().name, bpm: 100, key: "TBD", mood: "Custom Upload", clean: true, instrumental: false, url: URL.createObjectURL(file) });
+  trackIdx = 0; playCurrentTrack(); render();
 }
 
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }

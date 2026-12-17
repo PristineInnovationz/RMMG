@@ -1,25 +1,15 @@
-# REAL MINDS MUZIK SYNDICATE (Unified OS Edition)
+# REAL MINDS MUZIK SYNDICATE — Unified OS (v4)
 
-All-in-one AI Music Marketing, Artist Development, Public Fan EPK, Universal Streaming Player, and EVEN Direct-to-Fan Label OS.
+Complete independent music marketing, content creation, smart-link funnel, cloud sync, rights admin, and EVEN Direct-to-Fan operating system for **Jay Paramour**, **JW**, and **Groove Syndikate**.
 
-## Included Files
-- `index.html` — Complete self-contained Unified OS web & mobile PWA
-- `manifest.json` — Progressive Web App manifest (iOS / Android / Desktop installable)
-- `sw.js` — Offline-ready Service Worker
-- `icon-512.png`, `icon-192.png`, `icon.svg`, `favicon.ico` — RMMS brand icons
-- `.nojekyll` — Ensures clean static hosting on GitHub Pages
+## What's New in v4 (All 4 Major Upgrades)
+1. **🎙️ Hook Clipper & 9:16 Lyric Video Studio:** Upload an MP3/WAV (or load a built-in synth demo), visualize the waveform, trim any 5–30s hook to a downloadable `.wav` file, and render a 9:16 vertical lyric video (`.mp4` or `.webm`) with optional background photo and Spotify/EVEN badges right in your browser.
+2. **🔗 Smart Link & Fan-Gate Funnel Builder:** Build pixel-tracked landing pages (Meta Pixel + TikTok Pixel) with Spotify, Apple Music, YouTube Music, EVEN Early Access, and optional email fan-gate capture. Export standalone `.html` files ready to drop straight into your GitHub Pages repo.
+3. **☁️ Cross-Device Cloud Sync & Superfan Email Blasts:** Sync all workspaces across desktop and iPhone PWA via Supabase REST (`supabase_setup.sql` included), plus JSON Backup/Restore and 1-click Superfan Vault email broadcasts (via Resend/Webhook relay or instant Mail app BCC).
+4. **📄 Split Sheets (PDF) & Private Pitch Vault:** Generate signable Digital Split Sheet PDFs with automatic 100% Master/Publishing validation, and export sleek standalone Private Curator / B2B Pitch HTML pages tagged with BPM, Key, Mood, Clean/Explicit, and Instrumental status.
 
 ## Deploy to GitHub Pages (2 Minutes)
-1. Create a new repository on GitHub (e.g., `rmms-syndicate`).
-2. Upload all files from this ZIP into the root of the repository and commit to `main`.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-5. Your live app will be available at `https://<your-username>.github.io/rmms-syndicate/`.
-
-## Install on iPhone / Mobile
-1. Open your GitHub Pages URL in Safari.
-2. Tap the **Share** button → **Add to Home Screen**.
-3. Launch **RMMS** like a native app.
-
-## Optional: Use the High-Res Generated Icon
-To swap in the high-resolution generated RMMS icon, save it as `icon-512.png` (and a 192×192 copy as `icon-192.png`) and replace the files in your repository root.
+1. Unzip this package and upload all files to the root of your GitHub repository.
+2. Go to **Settings → Pages**.
+3. Set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
+4. Open the live URL in Safari on iPhone and tap **Share → Add to Home Screen** to install RMMS as a standalone app.
